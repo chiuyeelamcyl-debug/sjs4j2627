@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>寫作升級小老師（4J班冒險島）</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #60a5fa;
+      --secondary: #7c3aed;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --success: #10b981;
+      --success-dark: #059669;
+      --danger: #ef4444;
+      --danger-dark: #dc2626;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --card-bg: rgba(255, 255, 255, 0.96);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Vibrant Adventure Topbar */
+    .topbar {
+      background: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #ec4899 100%);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.25);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .topbar-title {
+      font-size: 1.3rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+    .topbar-badge {
+      background: #fbbf24;
+      color: #78350f;
+      padding: 3px 12px;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-family: inherit;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .btn:hover:not(:disabled) { transform: translateY(-2px) scale(1.02); }
+    .btn:active:not(:disabled) { transform: translateY(1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+    .btn-accent {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+    }
+    .btn-success {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .btn-purple {
+      background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+    }
+    .btn-outline {
+      background: #fff;
+      border: 2px solid #cbd5e1;
+      color: var(--text-main);
+    }
+    .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); }
+    .btn-white-outline {
+      background: rgba(255,255,255,0.18);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #fff;
+      font-size: 0.85rem;
+      padding: 6px 13px;
+      border-radius: 10px;
+    }
+    .btn-white-outline:hover { background: rgba(255,255,255,0.3); }
+    .btn-sm { padding: 6px 12px; font-size: 0.84rem; border-radius: 9px; }
+
+    /* Containers & Cards */
+    .container { max-width: 980px; margin: 26px auto; padding: 0 18px; }
+    .container-wide { max-width: 1220px; margin: 24px auto; padding: 0 18px; }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(30, 41, 59, 0.08);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      padding: 28px;
+      margin-bottom: 22px;
+      backdrop-filter: blur(8px);
+    }
+
+    /* Login View */
+    .login-box {
+      max-width: 540px;
+      margin: 30px auto;
+      text-align: center;
+      border-top: 6px solid #f59e0b;
+    }
+    .login-icon {
+      width: 78px;
+      height: 78px;
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.25);
+    }
+    .login-box h1 {
+      font-size: 1.75rem;
+      background: linear-gradient(90deg, #2563eb, #7c3aed);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 8px;
+      font-weight: 900;
+    }
+    .login-box p { color: var(--text-muted); margin-bottom: 22px; font-size: 0.96rem; }
+
+    .form-group { text-align: left; margin-bottom: 16px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.94rem; color: #334155; }
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    }
+
+    /* Lobby Hero & Level Cards */
+    .hero-banner {
+      background: linear-gradient(135deg, #2563eb 0%, #4f46e5 60%, #7c3aed 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 24px 28px;
+      margin-bottom: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 25px rgba(79, 70, 229, 0.25);
+    }
+    .hero-stats {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .stat-chip {
+      background: rgba(255,255,255,0.2);
+      padding: 5px 12px;
+      border-radius: 99px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .level-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 800px) { .level-grid { grid-template-columns: 1fr; } }
+
+    .level-card {
+      background: #fff;
+      border: 3px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 22px;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .level-card.lvl-1.unlocked { border-color: #3b82f6; background: linear-gradient(180deg, #eff6ff 0%, #ffffff 45%); }
+    .level-card.lvl-2.unlocked { border-color: #8b5cf6; background: linear-gradient(180deg, #f5f3ff 0%, #ffffff 45%); }
+    .level-card.lvl-3.unlocked { border-color: #f59e0b; background: linear-gradient(180deg, #fffbeb 0%, #ffffff 45%); }
+    .level-card.unlocked { cursor: pointer; }
+    .level-card.unlocked:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16);
+    }
+    .level-card.locked { background: #f1f5f9; opacity: 0.78; }
+
+    .level-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .tag-blue { background: #dbeafe; color: #1d4ed8; }
+    .tag-green { background: #d1fae5; color: #065f46; }
+    .tag-gray { background: #e2e8f0; color: #475569; }
+
+    .level-card h3 { font-size: 1.25rem; font-weight: 800; margin-bottom: 6px; color: #1e293b; }
+    .level-rules { font-size: 0.88rem; color: #475569; margin-bottom: 14px; }
+    .score-pill { font-size: 1.5rem; font-weight: 900; color: #2563eb; margin-bottom: 12px; }
+    .score-pill span { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+
+    /* Badges Showcase Grid (12 Regular + 1 Secret) */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .badge-item {
+      border: 2px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px;
+      text-align: center;
+      background: #f8fafc;
+      transition: all 0.25s;
+      position: relative;
+    }
+    .badge-item.earned {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border-color: #f59e0b;
+      box-shadow: 0 6px 16px rgba(245, 158, 11, 0.2);
+      transform: translateY(-2px);
+    }
+    .badge-item.secret.earned {
+      background: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 50%, #fef3c7 100%);
+      border-color: #d946ef;
+      box-shadow: 0 8px 20px rgba(217, 70, 239, 0.28);
+    }
+    .badge-item.locked {
+      filter: grayscale(100%);
+      opacity: 0.62;
+    }
+    .badge-icon { font-size: 2.1rem; margin-bottom: 6px; }
+    .badge-name { font-weight: 800; font-size: 0.98rem; color: #1e293b; margin-bottom: 3px; }
+    .badge-cond { font-size: 0.8rem; color: #64748b; }
+
+    /* Game Arena */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 14px 20px;
+      border-radius: 16px;
+      border: 2px solid #dbeafe;
+      margin-bottom: 18px;
+      gap: 12px;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.08);
+    }
+    .hud-item { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .hud-score { font-size: 1.4rem; font-weight: 900; color: #2563eb; }
+    .hud-score.negative { color: var(--danger); }
+    .progress-wrap { flex: 1; min-width: 170px; max-width: 280px; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .progress-track { height: 12px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, #3b82f6, #10b981); border-radius: 99px; transition: width 0.35s ease; }
+
+    .source-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fef3c7;
+      color: #92400e;
+      border: 2px solid #f59e0b;
+      padding: 5px 14px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .source-badge.textbook { background: #f3e8ff; color: #6b21a8; border-color: #c084fc; }
+
+    .q-type-pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1d4ed8;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 8px;
+      margin-left: 8px;
+    }
+
+    .sentence-box {
+      background: #f8fafc;
+      border-left: 5px solid #3b82f6;
+      padding: 18px 20px;
+      border-radius: 0 14px 14px 0;
+      font-size: 1.15rem;
+      line-height: 1.85;
+      margin-bottom: 16px;
+    }
+    .red-target {
+      color: #dc2626;
+      font-weight: 800;
+      text-decoration: underline;
+      text-decoration-thickness: 2.5px;
+      text-underline-offset: 4px;
+      background: #fee2e2;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    .prompt-text { font-size: 1.08rem; font-weight: 800; color: #1e3a8a; margin-bottom: 16px; }
+
+    .options-list { display: flex; flex-direction: column; gap: 12px; }
+    .option-btn {
+      text-align: left;
+      padding: 14px 18px;
+      border: 2.5px solid #e2e8f0;
+      border-radius: 14px;
+      background: #fff;
+      font-size: 1.04rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+      font-family: inherit;
+      color: var(--text-main);
+    }
+    .option-btn:hover:not(:disabled) { border-color: #3b82f6; background: #eff6ff; transform: translateX(4px); }
+    .option-btn.selected { border-color: #2563eb; background: #dbeafe; font-weight: 800; }
+    .option-btn.correct { border-color: #10b981; background: #d1fae5; color: #065f46; font-weight: 800; }
+    .option-btn.wrong { border-color: #ef4444; background: #fee2e2; color: #991b1b; }
+
+    .answer-textarea {
+      width: 100%;
+      padding: 14px;
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      font-size: 1.05rem;
+      font-family: inherit;
+      line-height: 1.6;
+      resize: vertical;
+      margin-bottom: 10px;
+    }
+    .answer-textarea:focus { outline: none; border-color: #2563eb; }
+
+    .similarity-hint {
+      font-size: 0.88rem;
+      color: #475569;
+      background: #f1f5f9;
+      padding: 9px 13px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+
+    .feedback-box {
+      margin-top: 18px;
+      padding: 18px 20px;
+      border-radius: 14px;
+      border-left: 6px solid;
+      animation: popIn 0.25s ease;
+    }
+    .feedback-box.pass { background: #d1fae5; border-color: #10b981; color: #065f46; }
+    .feedback-box.fail { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
+    .feedback-title { font-size: 1.15rem; font-weight: 900; margin-bottom: 6px; }
+    .feedback-ref { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(0,0,0,0.1); font-size: 0.96rem; }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(6px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Admin Dashboard */
+    .admin-tabs { display: flex; gap: 10px; border-bottom: 2px solid #e2e8f0; margin-bottom: 20px; padding-bottom: 10px; flex-wrap: wrap; }
+    .tab-btn { padding: 9px 18px; border-radius: 10px; border: none; background: transparent; font-size: 0.96rem; font-weight: 800; color: var(--text-muted); cursor: pointer; font-family: inherit; }
+    .tab-btn.active { background: #2563eb; color: #fff; }
+
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; background: #fff; }
+    .data-table th, .data-table td { border: 1px solid #e2e8f0; padding: 10px 12px; text-align: left; vertical-align: top; }
+    .data-table th { background: #eff6ff; font-weight: 800; color: #1e3a8a; }
+    .data-table tr:nth-child(even) { background: #f8fafc; }
+
+    .badge-pass { background: #d1fae5; color: #065f46; padding: 3px 8px; border-radius: 6px; font-weight: 800; font-size: 0.8rem; }
+    .badge-fail { background: #fee2e2; color: #991b1b; padding: 3px 8px; border-radius: 6px; font-weight: 800; font-size: 0.8rem; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 26px;
+      box-shadow: 0 24px 48px rgba(0,0,0,0.25);
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 12px; margin-bottom: 16px; }
+
+    /* Toast Notification for Badge Unlocks */
+    .toast-banner {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #fff;
+      padding: 16px 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 30px rgba(217, 119, 6, 0.4);
+      font-weight: 800;
+      z-index: 300;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: popIn 0.3s ease;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="topbar" id="mainTopbar">
+    <div class="topbar-title">
+      <span>🏝️ 寫作升級小老師</span>
+      <span class="topbar-badge">4J班冒險島</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-white-outline" id="btnToggleBgm" onclick="toggleBgm()">🎵 背景音樂：關</button>
+      <button class="btn btn-white-outline" id="btnToggleSfx" onclick="toggleSfx()">🔊 音效：開</button>
+      <div id="topbarUserArea" style="display:flex; align-items:center; gap:8px;">
+        <button class="btn btn-white-outline" onclick="openTeacherLoginModal()">🔑 林老師後台</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: Student Login -->
+  <main id="viewLogin" class="container">
+    <div class="card login-box">
+      <div class="login-icon">🚀</div>
+      <h1>寫作升級大冒險</h1>
+      <p>題庫源自 4J 班同學真實作文及課文詞彙，闖關累積積分、收集 13 枚榮譽徽章！</p>
+
+      <div class="form-group">
+        <label for="classSelect">1. 選擇班別</label>
+        <select id="classSelect" class="form-control">
+          <option value="4J" selected>4J 班</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="studentSelect">2. 選擇你的學號及姓名</label>
+        <select id="studentSelect" class="form-control" onchange="onStudentSelectChange()">
+          <option value="">-- 請選擇學號及姓名 --</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="customNicknameInput">3. 自訂冒險帳號名稱（可隨時修改）</label>
+        <input type="text" id="customNicknameInput" class="form-control" maxlength="16" placeholder="輸入你喜歡的冒險家暱稱（留空則使用真實姓名）" />
+      </div>
+
+      <button class="btn btn-primary" style="width:100%; padding:14px; font-size:1.1rem;" onclick="loginAsStudent()">
+        ✨ 啟動冒險旅程
+      </button>
+
+      <div style="margin-top:20px; padding-top:14px; border-top:1px solid #e2e8f0;">
+        <button class="btn btn-outline btn-sm" onclick="openTeacherLoginModal()">
+          👩‍🏫 林老師後台管理入口
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: Student Lobby (Level Select + 13 Badges) -->
+  <section id="viewLobby" class="container hidden">
+    <div class="hero-banner">
+      <div>
+        <h2 style="font-size:1.45rem; font-weight:900;" id="lobbyWelcome">歡迎冒險家！</h2>
+        <p style="opacity:0.92; font-size:0.94rem; margin-top:4px;">每關累積達 <strong>400 分</strong> 即可解鎖下一關；若積分跌至 <strong>-50 分</strong> 該關將清零重置。</p>
+        <div class="hero-stats">
+          <span class="stat-chip" id="statStreakChip">🔥 目前連對：0 題（最高連對：0 題）</span>
+          <span class="stat-chip" id="statBadgesChip">🏅 已解鎖徽章：0 / 13</span>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn btn-white-outline" onclick="openEditNicknameModal()">✏️ 修改帳號名稱</button>
+        <button class="btn btn-white-outline" onclick="openMyRecordsModal()">📋 答題紀錄</button>
+        <button class="btn btn-white-outline" onclick="logout()">切換帳戶</button>
+      </div>
+    </div>
+
+    <div class="level-grid" id="levelGrid"></div>
+
+    <!-- 12 Regular Badges + 1 Hidden Badge -->
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <h3 style="font-size:1.25rem; font-weight:900; color:#1e3a8a;">🏆 冒險家榮譽徽章館（12 枚常規徽章 + 1 枚隱藏徽章）</h3>
+        <span style="font-size:0.88rem; color:var(--text-muted);">達成指定積分、連對題數或全部通關即可自動點亮！</span>
+      </div>
+      <div class="badges-grid" id="badgesGrid"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: Game Play Screen -->
+  <section id="viewGame" class="container hidden">
+    <div class="hud-bar">
+      <div class="hud-item">
+        <button class="btn btn-outline btn-sm" onclick="playClick(); returnToLobby()">← 返回大廳</button>
+        <span id="gameLevelTitle" style="color:#1e3a8a; font-size:1.08rem; font-weight:900;">第一關：詞彙替換</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-label">
+          <span>通關目標：400 分</span>
+          <span id="hudProgressText">0 / 400 分</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="hudProgressBar" style="width:0%"></div>
+        </div>
+      </div>
+
+      <div class="hud-item">
+        <span style="background:#fef3c7; color:#92400e; padding:3px 10px; border-radius:99px; font-size:0.86rem;" id="hudStreakTag">🔥 連對 0</span>
+        <span>積分：</span>
+        <span class="hud-score" id="hudScore">0</span>
+      </div>
+    </div>
+
+    <div class="card" id="questionCard">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; margin-bottom:10px;">
+        <div>
+          <span id="qSourceBadge" class="source-badge">【來源：陳正曦同學】</span>
+          <span id="qTypePill" class="q-type-pill">選擇題</span>
+        </div>
+        <span id="qNumberTag" style="font-weight:800; color:var(--text-muted);">題庫編號 #1</span>
+      </div>
+
+      <div class="sentence-box" id="qSentenceBox"></div>
+      <div class="prompt-text" id="qPromptText"></div>
+
+      <div id="mcArea" class="options-list hidden"></div>
+
+      <div id="openArea" class="hidden">
+        <div class="similarity-hint">
+          <span id="similarityHintText">📏 評分標準：輸入內容須與參考答案達 <strong>66% 或以上相似度</strong> 方可通過並加分，否則扣分（不接受「很開心」、「很好吃」等淺白詞語）。</span>
+        </div>
+        <textarea id="openAnswerInput" class="answer-textarea" rows="3" placeholder="請在此輸入你的作答..."></textarea>
+      </div>
+
+      <div style="margin-top:18px; display:flex; gap:12px; flex-wrap:wrap;">
+        <button class="btn btn-primary" id="btnSubmitAnswer" onclick="submitAnswer()">🚀 提交答案</button>
+        <button class="btn btn-accent hidden" id="btnNextQuestion" onclick="playClick(); nextQuestion()">下一題 →</button>
+      </div>
+
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: Teacher Admin Dashboard -->
+  <section id="viewAdmin" class="container-wide hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;">
+        <div>
+          <h2 style="color:#1e3a8a; font-size:1.45rem; font-weight:900;">👩‍🏫 林老師後台管理系統（4J 班）</h2>
+          <p style="color:var(--text-muted); font-size:0.9rem;">可查看及修改全班分數、徽章與連對紀錄、修訂同學作答與成績，並隨時編輯題庫題目及參考答案。</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="syncFromCloud(false).then(() => renderAdminDashboard())">🔄 從試算表讀取最新紀錄</button>
+          <button class="btn btn-success btn-sm" onclick="exportAllDataCSV()">📥 匯出全班成績報告 (CSV)</button>
+          <button class="btn btn-outline btn-sm" onclick="logout()">登出後台</button>
+        </div>
+      </div>
+
+      <!-- Google Sheets Cloud Connection Panel -->
+      <div style="background:#f0fdf4; border:1.5px solid #86efac; border-radius:14px; padding:14px 18px; margin-bottom:18px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+          <strong style="color:#166534; font-size:0.98rem;">☁️ Google 試算表雲端永久存檔設定（跨裝置／更新網頁不洗白學生分數）</strong>
+          <span id="cloudSyncStatusText" style="font-size:0.85rem; font-weight:800; color:#64748b;">⚪ 尚未連接 Google 試算表</span>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <input type="text" id="adminGasUrlInput" class="form-control" style="flex:1; min-width:260px; padding:8px 12px; font-size:0.9rem;" placeholder="貼上 Google Apps Script 網頁應用程式網址 (https://script.google.com/macros/s/.../exec)" />
+          <button class="btn btn-success btn-sm" onclick="saveCloudApiUrlFromAdmin()">💾 儲存並連線</button>
+          <button class="btn btn-outline btn-sm" onclick="pushAllStudentsToCloud()">⬆️ 立即備份全班至試算表</button>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" id="tabBtnStudents" onclick="switchAdminTab('students')">1. 全班同學分數與徽章（可修改分數）</button>
+        <button class="tab-btn" id="tabBtnSubmissions" onclick="switchAdminTab('submissions')">2. 同學作答明細（可修改答案及判分）</button>
+        <button class="tab-btn" id="tabBtnBank" onclick="switchAdminTab('bank')">3. 題庫與參考答案管理（可修改題目及答案）</button>
+      </div>
+
+      <!-- TAB 1: Student Scores -->
+      <div id="adminTabStudents">
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="studentsScoreTable">
+            <thead>
+              <tr>
+                <th>學號</th>
+                <th>真實姓名 / 冒險暱稱</th>
+                <th>第一關積分<br><small>(達400解鎖)</small></th>
+                <th>第二關積分<br><small>(達400解鎖)</small></th>
+                <th>第三關積分<br><small>(達400通關)</small></th>
+                <th>最高連對</th>
+                <th>已獲徽章</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 2: Submissions Review & Edit -->
+      <div id="adminTabSubmissions" class="hidden">
+        <div style="display:flex; gap:12px; margin-bottom:14px; flex-wrap:wrap; align-items:center;">
+          <select id="filterStudentSub" class="form-control" style="max-width:220px;" onchange="renderSubmissionsTable()">
+            <option value="ALL">全部同學</option>
+          </select>
+          <select id="filterLevelSub" class="form-control" style="max-width:180px;" onchange="renderSubmissionsTable()">
+            <option value="ALL">全部關卡</option>
+            <option value="1">第一關：詞彙替換</option>
+            <option value="2">第二關：句子改寫</option>
+            <option value="3">第三關：段落提升</option>
+          </select>
+          <select id="filterTypeSub" class="form-control" style="max-width:180px;" onchange="renderSubmissionsTable()">
+            <option value="ALL">全部題型</option>
+            <option value="open">僅顯示開放題 / 段落題</option>
+            <option value="mc">僅顯示選擇題</option>
+          </select>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="submissionsTable">
+            <thead>
+              <tr>
+                <th style="width:120px;">同學</th>
+                <th style="width:95px;">關卡 / 題號</th>
+                <th style="width:220px;">題目與來源</th>
+                <th>同學作答內容</th>
+                <th style="width:95px;">相似度 / 判定</th>
+                <th style="width:85px;">得分變動</th>
+                <th style="width:130px;">老師修改</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: Question Bank Viewer/Editor -->
+      <div id="adminTabBank" class="hidden">
+        <div style="display:flex; gap:12px; margin-bottom:14px; flex-wrap:wrap;">
+          <select id="bankLevelFilter" class="form-control" style="max-width:220px;" onchange="renderBankTable()">
+            <option value="1">第一關：詞彙替換（99題）</option>
+            <option value="2">第二關：句子改寫（42題）</option>
+            <option value="3">第三關：段落提升（20題）</option>
+          </select>
+          <input type="text" id="bankSearchInput" class="form-control" style="max-width:300px;" placeholder="搜尋同學姓名、題目或答案關鍵字..." oninput="renderBankTable()" />
+        </div>
+        <div style="overflow-x:auto;">
+          <table class="data-table" id="bankTable">
+            <thead>
+              <tr>
+                <th style="width:60px;">題號</th>
+                <th style="width:85px;">題型</th>
+                <th style="width:140px;">來源</th>
+                <th>題目原句與問題指引</th>
+                <th>正確 / 參考答案</th>
+                <th style="width:110px;">操作</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL: Teacher Login (NO credentials displayed!) -->
+  <div class="modal-backdrop" id="teacherLoginModal">
+    <div class="modal-card" style="max-width:400px;">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;">🔑 教師後台登入</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('teacherLoginModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>帳戶名稱</label>
+        <input type="text" id="adminUsername" class="form-control" placeholder="請輸入教師帳戶名稱" />
+      </div>
+      <div class="form-group">
+        <label>登入密碼</label>
+        <input type="password" id="adminPassword" class="form-control" placeholder="請輸入登入密碼" onkeydown="if(event.key==='Enter') loginAsTeacher()" />
+      </div>
+      <div id="adminLoginError" style="color:var(--danger); font-size:0.9rem; font-weight:700; margin-bottom:10px;" class="hidden">帳戶名稱或密碼不正確，請重新輸入。</div>
+      <button class="btn btn-primary" style="width:100%;" onclick="loginAsTeacher()">登入後台</button>
+    </div>
+  </div>
+
+  <!-- MODAL: Student Edit Nickname -->
+  <div class="modal-backdrop" id="editNicknameModal">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;">✏️ 修改冒險帳號名稱</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editNicknameModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>輸入新的帳號名稱（最多 16 字）</label>
+        <input type="text" id="newNicknameInput" class="form-control" maxlength="16" placeholder="輸入你的冒險家暱稱" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closeModal('editNicknameModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveNewNickname()">確認修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Student Score -->
+  <div class="modal-backdrop" id="editScoreModal">
+    <div class="modal-card" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;" id="editScoreTitle">修改同學積分</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editScoreModal')">✕</button>
+      </div>
+      <input type="hidden" id="editScoreStudentId" />
+      <div class="form-group">
+        <label>第一關積分（達 400 分解鎖第二關）</label>
+        <input type="number" id="editScoreL1" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>第二關積分（達 400 分解鎖第三關）</label>
+        <input type="number" id="editScoreL2" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>第三關積分（達 400 分全部通關）</label>
+        <input type="number" id="editScoreL3" class="form-control" />
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closeModal('editScoreModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveStudentScores()">儲存修改</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Submission Answer & Grade -->
+  <div class="modal-backdrop" id="editSubModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;">修改同學作答內容與成績</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editSubModal')">✕</button>
+      </div>
+      <input type="hidden" id="editSubId" />
+      <div id="editSubQuestionInfo" style="background:#f8fafc; padding:12px; border-radius:10px; margin-bottom:14px; font-size:0.92rem;"></div>
+      <div class="form-group">
+        <label>同學作答內容（教師可直接修訂文字）</label>
+        <textarea id="editSubAnswerText" class="answer-textarea" rows="3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>老師判分狀態（修改後將自動重新計算該關卡總分）</label>
+        <select id="editSubPassed" class="form-control">
+          <option value="true">✅ 通過（給予該題正分）</option>
+          <option value="false">❌ 未通過（給予該題扣分）</option>
+        </select>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closeModal('editSubModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveSubmissionEdit()">確認並更新分數</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Edit Bank Question (Full Question & Answer Editing) -->
+  <div class="modal-backdrop" id="editBankModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;">編輯題庫題目及參考答案</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('editBankModal')">✕</button>
+      </div>
+      <input type="hidden" id="editBankLevel" />
+      <input type="hidden" id="editBankIdx" />
+      <div class="form-group">
+        <label>來源標示</label>
+        <input type="text" id="editBankSource" class="form-control" />
+      </div>
+      <div class="form-group">
+        <label>題目原句（可用 [[red]]重點詞句[[/red]] 標示紅色重點）</label>
+        <textarea id="editBankSentence" class="answer-textarea" rows="2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>題目問題指引</label>
+        <input type="text" id="editBankPrompt" class="form-control" />
+      </div>
+      <div id="editBankMcFields" class="hidden">
+        <div class="form-group">
+          <label>選擇題選項（每行一個選項，例如 A. ...）</label>
+          <textarea id="editBankOptions" class="answer-textarea" rows="4"></textarea>
+        </div>
+        <div class="form-group">
+          <label>正確選項編號（0 = 第1個選項，1 = 第2個，2 = 第3個，3 = 第4個）</label>
+          <input type="number" id="editBankAnsIndex" class="form-control" min="0" max="3" />
+        </div>
+      </div>
+      <div id="editBankOpenFields" class="hidden">
+        <div class="form-group">
+          <label>參考答案（若有多個可接受答案，請用 / 分隔）</label>
+          <textarea id="editBankRef" class="answer-textarea" rows="3"></textarea>
+        </div>
+      </div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button class="btn btn-outline" onclick="closeModal('editBankModal')">取消</button>
+        <button class="btn btn-primary" onclick="saveBankEdit()">儲存題目與答案</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Student My Records -->
+  <div class="modal-backdrop" id="myRecordsModal">
+    <div class="modal-card" style="max-width:760px;">
+      <div class="modal-header">
+        <h3 style="color:#1e3a8a; font-weight:900;">📋 我的冒險答題紀錄</h3>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('myRecordsModal')">✕</button>
+      </div>
+      <div id="myRecordsContent" style="max-height:60vh; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Badge Unlock Toast -->
+  <div id="badgeToast" class="toast-banner hidden">
+    <span style="font-size:2rem;" id="toastIcon">🏅</span>
+    <div>
+      <div style="font-size:0.82rem; opacity:0.9;">解鎖全新榮譽徽章！</div>
+      <div style="font-size:1.08rem;" id="toastTitle">詞彙小達人</div>
+    </div>
+  </div>
+
+  <script>
+    // ==========================================
+    // 0. Web Audio API 活潑冒險音效與輕快背景音樂引擎
+    // ==========================================
+    let audioCtx = null;
+    let sfxEnabled = true;
+    let bgmEnabled = false;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+    }
+
+    function playTone(freq, duration, type = "sine", volume = 0.14, delay = 0) {
+      if (!sfxEnabled) return;
+      ensureAudioCtx();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime + delay;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(volume, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + duration);
+    }
+
+    function playClick() {
+      playTone(660, 0.08, "triangle", 0.1);
+    }
+
+    function playSuccessSfx() {
+      playTone(523.25, 0.12, "triangle", 0.16, 0);     // C5
+      playTone(659.25, 0.12, "triangle", 0.16, 0.09);  // E5
+      playTone(783.99, 0.22, "triangle", 0.18, 0.18);  // G5
+    }
+
+    function playFailSfx() {
+      playTone(311.13, 0.18, "sawtooth", 0.11, 0);     // Eb4
+      playTone(261.63, 0.28, "sawtooth", 0.11, 0.15);  // C4
+    }
+
+    function playBadgeFanfare() {
+      playTone(523.25, 0.11, "triangle", 0.18, 0);
+      playTone(659.25, 0.11, "triangle", 0.18, 0.09);
+      playTone(783.99, 0.11, "triangle", 0.18, 0.18);
+      playTone(1046.5, 0.35, "triangle", 0.22, 0.27);
+    }
+
+    const BGM_NOTES = [
+      523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 880.00, 698.46,
+      523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33
+    ];
+
+    function toggleBgm() {
+      bgmEnabled = !bgmEnabled;
+      const btn = document.getElementById("btnToggleBgm");
+      if (bgmEnabled) {
+        ensureAudioCtx();
+        btn.textContent = "🎵 背景音樂：開";
+        bgmStep = 0;
+        bgmTimer = setInterval(() => {
+          if (!bgmEnabled || !audioCtx) return;
+          const freq = BGM_NOTES[bgmStep % BGM_NOTES.length];
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.26);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.27);
+          bgmStep++;
+        }, 320);
+      } else {
+        btn.textContent = "🎵 背景音樂：關";
+        if (bgmTimer) clearInterval(bgmTimer);
+      }
+    }
+
+    function toggleSfx() {
+      sfxEnabled = !sfxEnabled;
+      document.getElementById("btnToggleSfx").textContent = sfxEnabled ? "🔊 音效：開" : "🔇 音效：關";
+      if (sfxEnabled) playClick();
+    }
+
+    // ==========================================
+    // 1. 4J 班 25 位同學名單
+    // ==========================================
+    const STUDENTS = [
+      { id: "01", name: "陳正曦" }, { id: "02", name: "陳煥庭" }, { id: "03", name: "周栩深" },
+      { id: "04", name: "崔俊浩" }, { id: "05", name: "馮若婻" }, { id: "06", name: "夏苡恩" },
+      { id: "07", name: "許家振" }, { id: "08", name: "黎政諾" }, { id: "09", name: "林曉玥" },
+      { id: "10", name: "林禮言" }, { id: "11", name: "林峻羽" }, { id: "12", name: "劉垹辰" },
+      { id: "13", name: "劉諾謙" }, { id: "14", name: "劉貝瓦" }, { id: "15", name: "羅裕珽" },
+      { id: "16", name: "李雅之" }, { id: "17", name: "李詠嵐" }, { id: "18", name: "盧奕豪" },
+      { id: "19", name: "邱禹翔" }, { id: "20", name: "蘇睿信" }, { id: "21", name: "謝嘉縈" },
+      { id: "22", name: "王澤峻" }, { id: "23", name: "黃禮溢" }, { id: "24", name: "楊樂潼" },
+      { id: "25", name: "余家騫" },
+      { id: "00", name: "測試帳戶00" }
+    ];
+
+    // ==========================================
+    // 2. 12 枚常規徽章 + 1 枚隱藏徽章設定
+    // ==========================================
+    const BADGES = [
+      { id: "b1", icon: "🌱", name: "詞彙小達人", cond: "第一關取得 200 分", secret: false, check: st => st.scores[1] >= 200 },
+      { id: "b2", icon: "🌿", name: "詞彙小專家", cond: "第一關取得 300 分", secret: false, check: st => st.scores[1] >= 300 },
+      { id: "b3", icon: "🌳", name: "詞彙大師", cond: "第一關取得 400 分", secret: false, check: st => st.scores[1] >= 400 },
+      { id: "b4", icon: "✨", name: "句式小達人", cond: "第二關取得 200 分", secret: false, check: st => st.scores[2] >= 200 },
+      { id: "b5", icon: "💫", name: "句式小專家", cond: "第二關取得 300 分", secret: false, check: st => st.scores[2] >= 300 },
+      { id: "b6", icon: "🌟", name: "句式大師", cond: "第二關取得 400 分", secret: false, check: st => st.scores[2] >= 400 },
+      { id: "b7", icon: "🖌️", name: "神筆小達人", cond: "第三關取得 200 分", secret: false, check: st => st.scores[3] >= 200 },
+      { id: "b8", icon: "🎨", name: "神筆小專家", cond: "第三關取得 300 分", secret: false, check: st => st.scores[3] >= 300 },
+      { id: "b9", icon: "👑", name: "神筆大師", cond: "第三關取得 400 分", secret: false, check: st => st.scores[3] >= 400 },
+      { id: "b10", icon: "🏹", name: "連射神射手", cond: "連續答對 10 題", secret: false, check: st => (st.maxStreak || 0) >= 10 },
+      { id: "b11", icon: "🚀", name: "連射火箭炮", cond: "連續答對 20 題", secret: false, check: st => (st.maxStreak || 0) >= 20 },
+      { id: "b12", icon: "🎯", name: "準確度之王", cond: "連續答對 30 題", secret: false, check: st => (st.maxStreak || 0) >= 30 },
+      { id: "b13", icon: "🏆", name: "隱藏徽章：寫作大師", cond: "全部三關通關（各達 400 分）", secret: true, check: st => st.scores[1] >= 400 && st.scores[2] >= 400 && st.scores[3] >= 400 }
+    ];
+
+    // ==========================================
+    // 3. 完整題目及答案庫（按老師修改版同步生成）
+    // ==========================================
+    const DEFAULT_QUESTION_BANK = {"level1": [{"id": "q_1", "type": "mc", "source": "來源：陳正曦同學", "sentence": "到了遊樂場，我玩了刺激的過山車，[[red]]實在是太好玩了[[/red]]。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 感到害怕", "B. 令人興奮", "C. 十分傷心", "D. 非常無聊"], "answerIndex": 1, "answerText": "B. 令人興奮"}, {"id": "q_2", "type": "mc", "source": "來源：陳正曦同學", "sentence": "這是我最難忘的一件事，[[red]]我期望我可以再去玩[[/red]]。", "prompt": "紅色部分可以用哪個四字詞語來表達？", "options": ["A. 意猶未盡", "B. 垂頭喪氣", "C. 依依不捨", "D. 念念不忘"], "answerIndex": 0, "answerText": "A. 意猶未盡"}, {"id": "q_3", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "我們一起玩機動遊戲，例如射擊遊戲、坐飛船等，[[red]]它們非常刺激[[/red]]，玩得[[red]]很開心[[/red]]！", "prompt": "紅色部分替換為哪一組詞語最貼切？", "options": ["A. 危機四伏 / 驚惶失措", "B. 輕鬆自在 / 垂頭喪氣", "C. 平平無奇 / 悶悶不樂", "D. 驚險萬分 / 盡興而歸"], "answerIndex": 3, "answerText": "D. 驚險萬分 / 盡興而歸"}, {"id": "q_4", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "晚上，我們一起看煙花表演，我覺得[[red]]很精彩[[/red]]。", "prompt": "紅色部分可用哪個四字詞語替換？", "options": ["A. 平淡無奇", "B. 索然無味", "C. 嘆為觀止", "D. 雜亂無章"], "answerIndex": 2, "answerText": "C. 嘆為觀止"}, {"id": "q_5", "type": "mc", "source": "來源：周栩深同學", "sentence": "兩年前，我參加了一個跆拳道比賽落敗了，令我[[red]]一直放在心裡忘不掉[[/red]]。", "prompt": "紅色部分可以用哪一個四字詞語替換？", "options": ["A. 無法釋懷", "B. 喜出望外", "C. 心滿意足", "D. 樂不可支"], "answerIndex": 0, "answerText": "A. 無法釋懷"}, {"id": "q_6", "type": "mc", "source": "來源：周栩深同學", "sentence": "我想起每天放學後都要很快地做完功課，然後趕到道館[[red]]很辛苦地練習[[/red]]。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 偷懶休息", "B. 刻苦訓練", "C. 隨便應付", "D. 輕鬆玩耍"], "answerIndex": 1, "answerText": "B. 刻苦訓練"}, {"id": "q_7", "type": "mc", "source": "來源：周栩深同學", "sentence": "我真的非常感謝我的教練，他很用心[[red]]教導和培養[[/red]]我和其他小朋友。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 批評", "B. 照顧", "C. 責備", "D. 栽培"], "answerIndex": 3, "answerText": "D. 栽培"}, {"id": "q_8", "type": "mc", "source": "來源：周栩深同學", "sentence": "這件事令我領悟到「[[red]]贏了不驕傲，輸了不氣餒[[/red]]」的道理。", "prompt": "紅色部分可以用哪個格言替換？", "options": ["A. 勝不驕，敗不餒", "B. 一分耕耘，一分收穫", "C. 堅持不懈，有志竟成", "D. 塞翁失馬，焉知非福"], "answerIndex": 0, "answerText": "A. 勝不驕，敗不餒"}, {"id": "q_9", "type": "mc", "source": "來源：崔俊浩同學", "sentence": "這次在日本和家人一起遊覽動物園令我十分難忘，因為這是我和家人渡過的[[red]]既寶貴又快樂[[/red]]的時光。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 珍貴", "B. 漫長", "C. 昂貴", "D. 普通"], "answerIndex": 0, "answerText": "A. 珍貴"}, {"id": "q_10", "type": "mc", "source": "來源：馮若婻同學", "sentence": "去到福岡的水上樂園，我看見[[red]]十分多人[[/red]]。", "prompt": "紅色部分可以用哪一個四字成語替換？", "options": ["A. 人山人海", "B. 寥寥無幾", "C. 孤苦伶仃", "D. 門可羅雀"], "answerIndex": 0, "answerText": "A. 人山人海"}, {"id": "q_11", "type": "mc", "source": "來源：馮若婻同學", "sentence": "我參加了一個給小朋友的遊戲活動，我玩了[[red]]很多不同種類[[/red]]的遊戲。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 單調乏味", "B. 一模一樣", "C. 寥寥可數", "D. 各種各樣"], "answerIndex": 3, "answerText": "D. 各種各樣"}, {"id": "q_12", "type": "mc", "source": "來源：夏苡恩同學", "sentence": "明天是生日，我星期六晚上[[red]]興奮得睡不到[[/red]]，真的太期待了！", "prompt": "紅色部分可以用哪個成語形容？", "options": ["A. 昏昏欲睡", "B. 心平氣和", "C. 呼呼大睡", "D. 輾轉反側"], "answerIndex": 3, "answerText": "D. 輾轉反側"}, {"id": "q_13", "type": "mc", "source": "來源：夏苡恩同學", "sentence": "到了生日會時，嗅到美味的意粉、雪糕和草莓味的蛋糕，[[red]]香氣很濃很好聞[[/red]]！", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 酸溜溜", "B. 香噴噴", "C. 臭烘烘", "D. 苦澀澀"], "answerIndex": 1, "answerText": "B. 香噴噴"}, {"id": "q_14", "type": "mc", "source": "來源：許家振同學", "sentence": "這個旅行可以令到我[[red]]看到很多以前沒見過的新事物，增長了見識[[/red]]。", "prompt": "紅色部分可以用哪一個成語替換？", "options": ["A. 大開眼界", "B. 視而不見", "C. 熟視無睹", "D. 井底之蛙"], "answerIndex": 0, "answerText": "A. 大開眼界"}, {"id": "q_15", "type": "mc", "source": "來源：黎政諾同學", "sentence": "在新加坡動物園，一隻猴子突然爬下來搶我的糖果，我和弟弟被[[red]]嚇得哭了出來[[/red]]。", "prompt": "紅色部分可用哪個詞語形容當時的樣子？", "options": ["A. 眉開眼笑", "B. 歡天喜地", "C. 鎮定自若", "D. 驚惶失措"], "answerIndex": 3, "answerText": "D. 驚惶失措"}, {"id": "q_16", "type": "mc", "source": "來源：黎政諾同學", "sentence": "雖然失去了糖果，但媽媽教導我們吃太多糖果不健康，這讓我明白到「[[red]]暫時受了損失，說不定反而帶來好處[[/red]]」的道理。", "prompt": "紅色部分可以用哪個成語概括？", "options": ["A. 塞翁失馬，焉知非福", "B. 畫蛇添足", "C. 亡羊補牢", "D. 守株待兔"], "answerIndex": 0, "answerText": "A. 塞翁失馬，焉知非福"}, {"id": "q_17", "type": "mc", "source": "來源：林曉玥同學", "sentence": "時間到了，我和她要上台了，我[[red]]非常害怕、小心翼翼地[[/red]]走到舞台中央。", "prompt": "紅色部分可以用哪個四字成語替換？", "options": ["A. 昂首挺胸", "B. 戰戰兢兢", "C. 漫不經心", "D. 大搖大擺"], "answerIndex": 1, "answerText": "B. 戰戰兢兢"}, {"id": "q_18", "type": "mc", "source": "來源：林曉玥同學", "sentence": "我看到我的隊伍獲得亞軍，我和臻臻[[red]]十分開心和歡喜[[/red]]。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 悲痛欲絕", "B. 垂頭喪氣", "C. 怒氣沖沖", "D. 欣喜若狂"], "answerIndex": 3, "answerText": "D. 欣喜若狂"}, {"id": "q_19", "type": "mc", "source": "來源：林禮言同學", "sentence": "我的生日當天，我們吃了一頓[[red]]非常豐富、菜式很多的[[/red]]韓式大餐。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 清淡", "B. 貧乏", "C. 簡單", "D. 豐盛"], "answerIndex": 3, "answerText": "D. 豐盛"}, {"id": "q_20", "type": "mc", "source": "來源：劉垹辰同學", "sentence": "到了環球影城時，我們被眼前的景象[[red]]嚇了一跳，覺得非常震撼[[/red]]！這裏有[[red]]顏色很多很美麗[[/red]]的花朵。", "prompt": "紅色部分分別替換為哪一組詞語最恰當？", "options": ["A. 害怕 / 單調乏味", "B. 嚇到 / 五顏六色", "C. 震驚 / 色彩繽紛", "D. 失望 / 灰暗無光"], "answerIndex": 2, "answerText": "C. 震驚 / 色彩繽紛"}, {"id": "q_21", "type": "mc", "source": "來源：劉垹辰同學", "sentence": "突然有一位導賞員走出來說：「今天我們會玩很多遊戲，不用排隊。」這時我們感到[[red]]遇到意想不到的好事而非常高興[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 喜出望外", "B. 大失所望", "C. 悶悶不樂", "D. 憂心忡忡"], "answerIndex": 0, "answerText": "A. 喜出望外"}, {"id": "q_22", "type": "mc", "source": "來源：劉諾謙同學", "sentence": "在後台我十分緊張，令我[[red]]手掌心不停出汗[[/red]]，臉紅耳赤，都感覺自己開始發抖了。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 冰冷如霜", "B. 手心冒汗", "C. 汗流浹背", "D. 乾爽無比"], "answerIndex": 1, "answerText": "B. 手心冒汗"}, {"id": "q_23", "type": "mc", "source": "來源：劉諾謙同學", "sentence": "現在，我明白了要聽別人的意見，這件事是我最難忘，也是我[[red]]得到很多好處和知識[[/red]]的一件事。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 得不償失", "B. 一無所獲", "C. 獲益良多", "D. 功虧一簣"], "answerIndex": 2, "answerText": "C. 獲益良多"}, {"id": "q_24", "type": "mc", "source": "來源：羅裕珽同學", "sentence": "那位叔叔立刻拿出五百元放進我的袋子裏，我心裏想：竟然有那麼[[red]]喜歡幫助別人[[/red]]的人！", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 樂於助人", "B. 袖手旁觀", "C. 斤斤計較", "D. 自私自利"], "answerIndex": 0, "answerText": "A. 樂於助人"}, {"id": "q_25", "type": "mc", "source": "來源：李雅之同學", "sentence": "因為可能還有蟑螂留在我的牀裏，我整天都[[red]]心裏很不安，精神不集中[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 專心致志", "B. 心神不寧", "C. 心安理得", "D. 神采飛揚"], "answerIndex": 1, "answerText": "B. 心神不寧"}, {"id": "q_26", "type": "mc", "source": "來源：李詠嵐同學", "sentence": "一群貪吃的小鹿原本很可愛，卻突然追着我搶食物，原來牠們[[red]]表面和善，內心卻另有企圖[[/red]]。", "prompt": "紅色部分可以用哪個成語形容？", "options": ["A. 溫柔體貼", "B. 笑裏藏刀", "C. 忠心耿耿", "D. 膽小如鼠"], "answerIndex": 1, "answerText": "B. 笑裏藏刀"}, {"id": "q_27", "type": "mc", "source": "來源：李詠嵐同學", "sentence": "歡樂的時光好似不會完，[[red]]在不知不覺之間[[/red]]，堂哥他們全部都走了，我的生日便[[red]]很圓滿地結束[[/red]]。", "prompt": "紅色部分替換為哪組詞語最通順？", "options": ["A. 突然間 / 草草了事", "B. 很久後 / 半途而廢", "C. 悄然間 / 圓滿結束", "D. 立刻間 / 狼狽收場"], "answerIndex": 2, "answerText": "C. 悄然間 / 圓滿結束"}, {"id": "q_28", "type": "mc", "source": "來源：蘇睿信同學", "sentence": "我看見默書簿上的分數不合格，感到十分[[red]慚愧、很過意不去[[/red]]，又害怕回家被媽媽責罵。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 驕傲", "B. 輕鬆", "C. 自豪", "D. 內疚"], "answerIndex": 3, "answerText": "D. 內疚"}, {"id": "q_29", "type": "mc", "source": "來源：謝嘉縈同學", "sentence": "我們一起切蛋糕，在自己的生日時吃蛋糕，蛋糕的味道真是[[red]]讓原本已經很好的事情變得更美好[[/red]]。", "prompt": "紅色部分可以用哪個四字成語替換？", "options": ["A. 雪上加霜", "B. 美中不足", "C. 錦上添花", "D. 畫蛇添足"], "answerIndex": 2, "answerText": "C. 錦上添花"}, {"id": "q_30", "type": "mc", "source": "來源：葉宇程同學", "sentence": "回到家裏後，我以為會得到關懷，卻被爸媽[[red]]非常生氣、大發脾氣地[[/red]]教訓了一頓，我感到非常[[red]]心神不定、害怕不安[[/red]]。", "prompt": "紅色部分分別替換為哪一組四字詞語最恰當？", "options": ["A. 喜笑顏開 / 泰然自若", "B. 和顏悅色 / 心花怒放", "C. 暴跳如雷 / 忐忑不安", "D. 輕聲細語 / 得意洋洋"], "answerIndex": 2, "answerText": "C. 暴跳如雷 / 忐忑不安"}, {"id": "q_31", "type": "mc", "source": "來源：余家騫同學", "sentence": "在路上，我看見一位老伯伯摔倒，表情[[red]]非常痛[[/red]]，我立刻送他到醫院。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 輕鬆自在", "B. 愉快無比", "C. 痛苦不堪", "D. 精神奕奕"], "answerIndex": 2, "answerText": "C. 痛苦不堪"}, {"id": "q_32", "type": "mc", "source": "來源：黎政諾同學", "sentence": "買太多衣服會造成浪費，掉到堆填區，令[[red]]垃圾多得像山一樣[[/red]]，污染環境。", "prompt": "紅色部分可以用哪一個成語來替換？", "options": ["A. 井井有條", "B. 寥寥無幾", "C. 一塵不染", "D. 堆積如山"], "answerIndex": 3, "answerText": "D. 堆積如山"}, {"id": "q_33", "type": "mc", "source": "來源：無署名同學", "sentence": "如果我們能[[red]]自己親自去實踐、帶頭去做[[/red]]地為環保出一分力，便能令生活環境變得更好。", "prompt": "紅色部分可以用哪一個成語來替換？", "options": ["A. 紙上談兵", "B. 袖手旁觀", "C. 坐享其成", "D. 身體力行"], "answerIndex": 3, "answerText": "D. 身體力行"}, {"id": "q_34", "type": "mc", "source": "來源：無署名同學", "sentence": "我們要[[red]]大家一起團結合作、共同努力[[/red]]去環保，保護地球。", "prompt": "紅色部分可以用哪一個成語替換？", "options": ["A. 同心協力", "B. 單打獨鬥", "C. 分道揚鑣", "D. 各自為政"], "answerIndex": 0, "answerText": "A. 同心協力"}, {"id": "q_35", "type": "mc", "source": "來源：無署名同學", "sentence": "在衣服方面，我們可以把不合適的衣物捐給慈善機構，減少製造垃圾，就可以[[red]]讓每一樣物品都發揮最大的用處[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 浪費資源", "B. 物盡其用", "C. 暴殄天物", "D. 棄如敝屣"], "answerIndex": 1, "answerText": "B. 物盡其用"}, {"id": "q_36", "type": "mc", "source": "來源：無署名同學", "sentence": "雖然每次用洗菜水澆花節省的水不算多，但是[[red]]一天一天慢慢累積起來[[/red]]，便能節約大量食水。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 曇花一現", "B. 半途而廢", "C. 日積月累", "D. 一蹴而就"], "answerIndex": 2, "answerText": "C. 日積月累"}, {"id": "q_37", "type": "mc", "source": "來源：課文《表哥稱貓》", "sentence": "我們有點[[red]]沒有辦法、不知怎麼辦才好[[/red]]。小貓不配合，怎麼辦啊！", "prompt": "紅色部分可以用課文中的哪個成語替換？", "options": ["A. 胸有成竹", "B. 隨心所欲", "C. 得心應手", "D. 無可奈何"], "answerIndex": 3, "answerText": "D. 無可奈何"}, {"id": "q_38", "type": "mc", "source": "來源：課文《觸動人心的演出》", "sentence": "不知從何時開始，她臉上的笑容像融化了的雪花一般，[[red]]完全消失，一點影子也找不到[[/red]]。", "prompt": "紅色部分可以用課文中的哪個成語替換？", "options": ["A. 清晰可見", "B. 歷歷在目", "C. 無影無蹤", "D. 栩栩如生"], "answerIndex": 2, "answerText": "C. 無影無蹤"}, {"id": "q_39", "type": "mc", "source": "來源：課文《美不勝收的荷蘭》", "sentence": "沿岸是一道道[[red]]看了讓人心情舒暢、非常愉快[[/red]]的風景——世界上唯一的水上花市。", "prompt": "紅色部分可以用課文中的哪個成語替換？", "options": ["A. 慘不忍睹", "B. 觸目驚心", "C. 賞心悅目", "D. 乏味無趣"], "answerIndex": 2, "answerText": "C. 賞心悅目"}, {"id": "q_40", "type": "fill", "source": "來源：陳正曦同學", "sentence": "到了遊樂場，我玩了刺激的過山車，[[red]]十分開心[[/red]]。", "prompt": "請輸入一個詞語或成語替換紅色部分：", "referenceAnswers": ["興高采烈", "歡樂連連", "樂不可支"], "answerText": "興高采烈 / 歡樂連連 / 樂不可支"}, {"id": "q_41", "type": "fill", "source": "來源：陳煥庭同學", "sentence": "最後，我[[red]]很捨不得地[[/red]]離開迪士尼樂園。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["依依不捨", "戀戀不捨"], "answerText": "依依不捨 / 戀戀不捨"}, {"id": "q_42", "type": "fill", "source": "來源：周栩深同學", "sentence": "直到今年七月，我到台北參加了一個高水平的跆拳道比賽，最後勝出了！令我[[red]]明白到[[/red]]「一分耕耘，一分收穫」這個道理。", "prompt": "請將紅色部分替換為動詞：", "referenceAnswers": ["領悟到", "體會到", "認識到"], "answerText": "領悟到 / 體會到 / 認識到"}, {"id": "q_43", "type": "fill", "source": "來源：林峻羽同學", "sentence": "在飲食方面，我們可實行減少廚餘，適量煮食，因為我們要[[red]]愛惜和看重[[/red]]食物，以避免造成浪費。", "prompt": "請填入一個動詞替換紅色部分：", "referenceAnswers": ["珍惜", "愛惜"], "answerText": "珍惜 / 愛惜"}, {"id": "q_44", "type": "fill", "source": "來源：羅裕珽同學", "sentence": "為何捐贈舊衣有助於環保？因為製作新衣服的過程會浪費水、布料等資源，而捐贈衣服可讓衣服[[red]]重新循環使用[[/red]]。", "prompt": "請填入一個四字詞語替換紅色部分：", "referenceAnswers": ["循環再用", "循環再造", "物盡其用"], "answerText": "循環再用 / 循環再造 / 物盡其用"}, {"id": "q_45", "type": "fill", "source": "來源：無署名同學", "sentence": "在衣服方面，我們可以減少買新衣服，避免[[red]]沒有思考就跟著別人追求流行[[/red]]。", "prompt": "請填入一個四字詞語替換紅色部分", "referenceAnswers": ["盲目追趕潮流", "盲目跟風"], "answerText": "盲目追趕潮流 / 盲目跟風"}, {"id": "q_46", "type": "fill", "source": "來源：葉宇程同學", "sentence": "現在，地球正面臨[[red]]很厲害、很危險[[/red]]的氣候變化，我們才要推行「綠色生活」。", "prompt": "請填入一個形容詞替換紅色部分：", "referenceAnswers": ["嚴重", "嚴峻"], "answerText": "嚴重 / 嚴峻"}, {"id": "q_47", "type": "fill", "source": "來源：陳正曦同學", "sentence": "然後，我吃了自助餐，有三文魚、烤肉、蛋糕等等，[[red]]非常好吃[[/red]]。", "prompt": "請填入一個形容詞替換紅色部分：", "referenceAnswers": ["津津有味", "色香味俱全"], "answerText": "津津有味 / 色香味俱全"}, {"id": "q_48", "type": "fill", "source": "來源：陳煥庭同學", "sentence": "這是我最[[red]]不容易忘記[[/red]]的一次遊玩，因為我可以和家人一起享受快樂的親子時光。", "prompt": "請填入一個詞語或成語替換紅色部分：", "referenceAnswers": ["難忘", "難以忘懷", "刻骨銘心"], "answerText": "難忘 / 難以忘懷 / 刻骨銘心"}, {"id": "q_49", "type": "fill", "source": "來源：馮若婻同學", "sentence": "最後一日，我們依依不捨地到機場，買了很多[[red]]旅行紀念品和禮物[[/red]]給我的好朋友。", "prompt": "請填入一個香港常用的名詞替換紅色部分：", "referenceAnswers": ["手信", "紀念品"], "answerText": "手信 / 紀念品"}, {"id": "q_50", "type": "fill", "source": "來源：無署名同學", "sentence": "在生日會上，我和妹妹[[red]]打開包裝看[[/red]]了禮物，有積木、玩偶、文具等。", "prompt": "請將紅色部分精簡為一個動詞「□了禮物」（1個字）：", "referenceAnswers": ["拆"], "answerText": "拆"}, {"id": "q_51", "type": "fill", "source": "來源：劉垹辰同學", "sentence": "我和家人可一起開心地回家，這次旅行令我[[red]]一輩子都記在心裡[[/red]]。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["難以忘懷", "銘記於心", "畢生難忘"], "answerText": "難以忘懷 / 銘記於心 / 畢生難忘"}, {"id": "q_52", "type": "fill", "source": "來源：李雅之同學", "sentence": "幸好我的家人看到我的房間有很多蟑螂，他們就[[red]]大家一起出力[[/red]]把牠們趕走。", "prompt": "請填入一個詞語替換紅色部分：", "referenceAnswers": ["合力", "齊心", "齊心合力"], "answerText": "合力 / 齊心/齊心合力"}, {"id": "q_53", "type": "fill", "source": "來源：周栩深同學", "sentence": "其次，我們也要在家居方面智慧用電，[[red]]實際去做[[/red]]節約能源。", "prompt": "請填入一個動詞替換紅色部分：", "referenceAnswers": ["實踐", "實行"], "answerText": "實踐 / 實行"}, {"id": "q_54", "type": "fill", "source": "來源：葉宇程同學", "sentence": "我們應該減少製造垃圾，達致環保，一起做拯救地球的[[red]]走在最前面帶頭的人[[/red]]。", "prompt": "請填入一個名詞替換紅色部分（提示：環保□□□）：", "referenceAnswers": ["小先鋒", "先鋒者"], "answerText": "小先鋒 / 先鋒者"}, {"id": "q_55", "type": "fill", "source": "來源：無署名同學", "sentence": "我們要把舊衣物捐贈給有需要的人，這樣既可以減少資源浪費，又可以幫助別人，真是一個[[red]]做一件事同時得到兩種好處[[/red]]的好方法。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["一舉兩得", "一箭雙鵰"], "answerText": "一舉兩得 / 一箭雙鵰"}, {"id": "q_56", "type": "fill", "source": "來源：課文《表哥稱貓》", "sentence": "從表哥「稱貓」這件事，使我領悟到，只要肯動腦筋，很多問題都能[[red]]像用刀劈竹子一樣順利解決[[/red]]。", "prompt": "請填入課文中的成語替換紅色部分：", "referenceAnswers": ["迎刃而解"], "answerText": "迎刃而解"}, {"id": "q_57", "type": "fill", "source": "來源：課文《「天宮」生活知多少》", "sentence": "在空間站的工作區，還有相當於小型實驗室的「實驗櫃」，讓航天員[[red]]非常專心、全神貫注地[[/red]]在那裏完成各項太空實驗。", "prompt": "請填入課文中的成語替換紅色部分：", "referenceAnswers": ["專心致志", "全神貫注"], "answerText": "專心致志 / 全神貫注"}, {"id": "q_58", "type": "mc", "source": "來源：陳正曦同學", "sentence": "一個月前，我看見一個提着環保袋的老婆婆走得很慢，她提着很重的東西，走得[[red]]非常辛苦和吃力[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 步履蹣跚", "B. 活蹦亂跳", "C. 健步如飛", "D. 昂首闊步"], "answerIndex": 0, "answerText": "A. 步履蹣跚"}, {"id": "q_59", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "老爺爺在太陽猛烈照耀下迷路了，他[[red]]不停地擦汗，樣子很著急[[/red]]。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 心平氣和", "B. 汗流浹背", "C. 涼風習習", "D. 神清氣爽"], "answerIndex": 1, "answerText": "B. 汗流浹背"}, {"id": "q_60", "type": "mc", "source": "來源：周栩深同學", "sentence": "一個老婆婆在餐廳外大叫：「我的寶貝手機不見了！」她[[red]]非常著急地跑來跑去[[/red]]找手機。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 慢條斯理", "B. 泰然自若", "C. 焦急萬分", "D. 悠然自得"], "answerIndex": 2, "answerText": "C. 焦急萬分"}, {"id": "q_61", "type": "mc", "source": "來源：周栩深同學", "sentence": "聽到婆婆丟失手機後，我對她焦急的心情[[red]]好像自己親身感受到一樣[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 漠不關心", "B. 感同身受", "C. 無動於衷", "D. 置身事外"], "answerIndex": 1, "answerText": "B. 感同身受"}, {"id": "q_62", "type": "mc", "source": "來源：崔俊浩同學", "sentence": "老伯伯說了聲「謝謝」，我看見他[[red]]眼睛笑得彎起來，非常開心[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 淚流滿面", "B. 眉開眼笑", "C. 怒目圓睜", "D. 愁眉苦臉"], "answerIndex": 1, "answerText": "B. 眉開眼笑"}, {"id": "q_63", "type": "mc", "source": "來源：馮若婻同學", "sentence": "我和媽媽問了很多路人買旗，但[[red]]沒有一個人停下來捐款[[/red]]，但我和媽媽從來沒有放棄。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 絡繹不絕", "B. 門庭若市", "C. 無人問津", "D. 爭先恐後"], "answerIndex": 2, "answerText": "C. 無人問津"}, {"id": "q_64", "type": "mc", "source": "來源：夏苡恩同學", "sentence": "我望着小女孩[[red]]不停流眼淚、很傷心[[/red]]的臉，就點頭答應幫她找爸爸媽媽。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 嘻嘻哈哈", "B. 哭哭啼啼", "C. 喜笑顏開", "D. 眉飛色舞"], "answerIndex": 1, "answerText": "B. 哭哭啼啼"}, {"id": "q_65", "type": "mc", "source": "來源：許家振同學", "sentence": "小息的時候，我在操場邊看到小明[[red]]很慌張地向四周看[[/red]]，好像在找一件物品。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 目不斜視", "B. 視而不見", "C. 東張西望", "D. 聚精會神"], "answerIndex": 2, "answerText": "C. 東張西望"}, {"id": "q_66", "type": "mc", "source": "來源：許家振同學", "sentence": "我把眼鏡交給小明後，他連聲地道謝，[[red]]高興得滿臉笑容[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 悶悶不樂", "B. 咬牙切齒", "C. 垂頭喪氣", "D. 笑逐顏開"], "answerIndex": 3, "answerText": "D. 笑逐顏開"}, {"id": "q_67", "type": "mc", "source": "來源：許家振同學", "sentence": "這件事讓我明白到，即使只是一些[[red]]不費吹灰之力的小幫忙[[/red]]，也能為別人帶來溫暖。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 費盡心思", "B. 舉手之勞", "C. 驚天動地", "D. 千辛萬苦"], "answerIndex": 1, "answerText": "B. 舉手之勞"}, {"id": "q_68", "type": "mc", "source": "來源：黎政諾同學", "sentence": "在老人院做義工時，突然一個[[red]]走路不太方便、需要扶助[[/red]]的老公公跌倒了。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 矯健如飛", "B. 龍精虎猛", "C. 身手敏捷", "D. 行動不便"], "answerIndex": 3, "answerText": "D. 行動不便"}, {"id": "q_69", "type": "mc", "source": "來源：林曉玥同學", "sentence": "我看到老伯伯[[red]]不知道該怎麼辦好[[/red]]地在行人路上徘徊，一臉疑惑。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 胸有成竹", "B. 游刃有餘", "C. 從容不迫", "D. 不知所措"], "answerIndex": 3, "answerText": "D. 不知所措"}, {"id": "q_70", "type": "mc", "source": "來源：林禮言同學", "sentence": "兩個頑皮的小男孩衝出來撞跌了老婆婆，我[[red]]非常迅速地[[/red]]跑到她身邊扶起她。", "prompt": "紅色部分可以用哪個四字詞語替換？", "options": ["A. 刻不容緩", "B. 姍姍來遲", "C. 慢吞吞地", "D. 猶豫不決"], "answerIndex": 0, "answerText": "A. 刻不容緩"}, {"id": "q_71", "type": "mc", "source": "來源：林峻羽同學", "sentence": "看到小朋友在哭，我上前幫他擦眼淚，並[[red]]用溫和的話語讓他安心[[/red]]。", "prompt": "紅色部分可以用哪個動詞替換？", "options": ["A. 嘲笑", "B. 責備", "C. 恐嚇", "D. 安慰"], "answerIndex": 3, "answerText": "D. 安慰"}, {"id": "q_72", "type": "mc", "source": "來源：劉垹辰同學", "sentence": "我和媽媽[[red]]放輕腳步、悄悄地[[/red]]走到小偷身後，輕易地把他絆倒。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 大搖大擺", "B. 橫衝直撞", "C. 躡手躡腳", "D. 跌跌撞撞"], "answerIndex": 2, "answerText": "C. 躡手躡腳"}, {"id": "q_73", "type": "mc", "source": "來源：劉諾謙同學", "sentence": "婆婆說錢包裏有她與丈夫的合照，說完後她的臉色[[red]]沒有一點血色，非常害怕[[/red]]。", "prompt": "紅色部分可以用哪個形容詞替換？", "options": ["A. 黝黑", "B. 光滑", "C. 蒼白", "D. 紅潤"], "answerIndex": 2, "answerText": "C. 蒼白"}, {"id": "q_74", "type": "mc", "source": "來源：劉貝瓦同學", "sentence": "上學時樓梯上[[red]]人來來往往，非常熱鬧擠擁[[/red]]，突然有人揮手大聲呼救。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 人跡罕至", "B. 人來人往", "C. 鴉雀無聲", "D. 冷冷清清"], "answerIndex": 1, "answerText": "B. 人來人往"}, {"id": "q_75", "type": "mc", "source": "來源：劉貝瓦同學", "sentence": "周圍的人看了看摔倒的婆婆就走開，唯獨你不是[[red]]只顧自己、不管別人[[/red]]，還主動幫忙。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 慷慨大方", "B. 助人為樂", "C. 捨己為人", "D. 自私自利"], "answerIndex": 3, "answerText": "D. 自私自利"}, {"id": "q_76", "type": "mc", "source": "來源：羅裕珽同學", "sentence": "扶老伯伯到達港鐵站後，他買了一枝飲品送給我，我[[red]]心裏非常感謝他[[/red]]。", "prompt": "紅色部分可以用哪個詞語替換？", "options": ["A. 懷疑", "B. 感激", "C. 抱怨", "D. 討厭"], "answerIndex": 1, "answerText": "B. 感激"}, {"id": "q_78", "type": "mc", "source": "來源：李詠嵐同學", "sentence": "在地上看到一個[[red]]非常完整、沒有一點損壞[[/red]]的卡套，裏面裝着身份證和信用卡。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 完好無缺", "B. 殘缺不全", "C. 破爛不堪", "D. 支離破碎"], "answerIndex": 0, "answerText": "A. 完好無缺"}, {"id": "q_79", "type": "mc", "source": "來源：邱禹翔同學", "sentence": "突然下起狂風暴雨，我的雨傘剛打開就被吹翻損壞，當時我[[red]]全身濕透、樣子十分尷尬狼狽[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 衣冠楚楚", "B. 狼狽不堪", "C. 儀表堂堂", "D. 神采奕奕"], "answerIndex": 1, "answerText": "B. 狼狽不堪"}, {"id": "q_80", "type": "mc", "source": "來源：王澤峻同學", "sentence": "上個星期六大清早，公園裏微風輕輕吹拂，陽光明媚，[[red]]天氣非常好[[/red]]。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 烏雲密布", "B. 風和日麗", "C. 冰天雪地", "D. 狂風暴雨"], "answerIndex": 1, "answerText": "B. 風和日麗"}, {"id": "q_81", "type": "mc", "source": "來源：黃禮溢同學", "sentence": "在乘坐地鐵時，我看到一個[[red]]很老、站立不穩[[/red]]的婆婆，便立即讓座給她。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 年老體弱", "B. 身強力壯", "C. 健步如飛", "D. 朝氣蓬勃"], "answerIndex": 0, "answerText": "A. 年老體弱"}, {"id": "q_82", "type": "mc", "source": "來源：楊樂潼同學", "sentence": "昨天晚上，我在公園看見一個[[red]]十分擔心著急[[/red]]的小女孩，原來她的小狗不見了。", "prompt": "紅色部分可以用哪個形容詞替換？", "options": ["A. 鎮定", "B. 焦急", "C. 傲慢", "D. 愉快"], "answerIndex": 1, "answerText": "B. 焦急"}, {"id": "q_83", "type": "mc", "source": "來源：余家騫同學", "sentence": "在馬路旁邊，我[[red]]眼睛看得準、手拿得快[[/red]]地撿起了老婆婆遺失的錢包。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 眼明手快", "B. 視而不見", "C. 束手無策", "D. 笨手笨腳"], "answerIndex": 0, "answerText": "A. 眼明手快"}, {"id": "q_84", "type": "fill", "source": "來源：陳正曦同學", "sentence": "因為扶老婆婆過馬路而遲到，起初我感到[[red]]很不開心、心情低落[[/red]]，連忙向老師解釋。", "prompt": "請填入一個成語替換紅色部分（參考課文詞彙）：", "referenceAnswers": ["悶悶不樂", "鬱鬱寡歡", "垂頭喪氣"], "answerText": "悶悶不樂 / 鬱鬱寡歡 / 垂頭喪氣"}, {"id": "q_85", "type": "fill", "source": "來源：陳煥庭同學", "sentence": "我送老爺爺回家後，他[[red]]非常感謝和感動地[[/red]]說：「幸好遇到你帶我回家，謝謝！」", "prompt": "請填入一個書面副詞「□□地」替換紅色部分：", "referenceAnswers": ["感激地", "衷心地", "誠懇地"], "answerText": "感激地 / 衷心地 / 誠懇地"}, {"id": "q_86", "type": "fill", "source": "來源：周栩深同學", "sentence": "正當我想放棄尋找手機時，商場門外突然出現那個長方形橙色手機，我們都[[red]]非常高興和激動[[/red]]。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["欣喜若狂", "喜出望外", "歡天喜地"], "answerText": "欣喜若狂 / 喜出望外 / 歡天喜地"}, {"id": "q_87", "type": "fill", "source": "來源：馮若婻同學", "sentence": "看到可愛的小妹妹主動走過來買旗，我和媽媽[[red]]非常高興和欣慰地[[/red]]說：「謝謝你！」", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["眉開眼笑", "笑逐顏開", "欣慰不已"], "answerText": "眉開眼笑 / 笑逐顏開 / 欣慰不已"}, {"id": "q_88", "type": "fill", "source": "來源：夏苡恩同學", "sentence": "在商場裏找了很久，我們終於聽到[[red]]以前聽過[[/red]]聲音，原來是小女孩的媽媽！", "prompt": "請填入一個形容詞替換紅色部分：", "referenceAnswers": ["熟悉", "親切"], "answerText": "熟悉 / 親切"}, {"id": "q_89", "type": "fill", "source": "來源：黎政諾同學", "sentence": "在大家的合力幫助下，原本令人煩惱的難題[[red]]很順利地就解決了[[/red]]。", "prompt": "請填入課文《表哥稱貓》中的四字成語替換紅色部分：", "referenceAnswers": ["迎刃而解"], "answerText": "迎刃而解"}, {"id": "q_90", "type": "fill", "source": "來源：林曉玥同學", "sentence": "看到老伯伯在街上迷路，我立刻上前[[red]]主動提供幫助[[/red]]，帶他前往時代廣場。", "prompt": "請填入一個四字詞語替換紅色部分（提示：伸出……）：", "referenceAnswers": ["伸出援手", "熱心相助"], "answerText": "伸出援手 / 熱心相助"}, {"id": "q_91", "type": "fill", "source": "來源：劉垹辰同學", "sentence": "警察叔叔稱讚我是一個[[red]]不怕危險、很有膽量[[/red]]的小朋友，竟然幫忙捉住了小偷。", "prompt": "請填入一個形容詞替換紅色部分：", "referenceAnswers": ["勇敢", "英勇", "機智"], "answerText": "勇敢 / 英勇 / 機智"}, {"id": "q_92", "type": "fill", "source": "來源：劉諾謙同學", "sentence": "婆婆看到錢包失而復得，激動得連聲道謝，我也[[red]]心裏充滿快樂和成就感[[/red]]。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["心滿意足", "樂不可支", "欣喜若狂"], "answerText": "心滿意足 / 樂不可支 / 欣喜若狂"}, {"id": "q_94", "type": "fill", "source": "來源：蘇睿信同學", "sentence": "看到小朋友在操場滑倒，我立刻跑過去扶起他，並[[red]]語氣輕柔、關心地[[/red]]問他有沒有受傷。", "prompt": "請填入一個副詞「□□地」替換紅色部分：", "referenceAnswers": ["關切地", "溫柔地", "輕聲地"], "answerText": "關切地 / 溫柔地 / 輕聲地"}, {"id": "q_95", "type": "fill", "source": "來源：謝嘉縈同學", "sentence": "婆婆提着幾個[[red]]非常重、拿得很吃力[[/red]]的購物袋，走上樓梯時顯得十分吃力。", "prompt": "請填入一個形容詞替換紅色部分：", "referenceAnswers": ["沉重", "繁重"], "answerText": "沉重 / 繁重"}, {"id": "q_96", "type": "fill", "source": "來源：黃禮溢同學", "sentence": "婆婆稱讚我主動讓座，是個[[red]]用自己的實際行動做出好榜樣[[/red]]的好孩子。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["以身作則"], "answerText": "以身作則"}, {"id": "q_97", "type": "fill", "source": "來源：葉宇程同學", "sentence": "小女孩在操場跑來跑去結果滑倒，膝蓋撞傷，[[red]]立刻大聲哭了起來[[/red]]。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["放聲大哭", "嚎啕大哭"], "answerText": "放聲大哭 / 嚎啕大哭"}, {"id": "q_98", "type": "fill", "source": "來源：余家騫同學", "sentence": "我撿起錢包交還給老婆婆，她[[red]]心情一下子變得非常舒暢快樂[[/red]]，連忙向我道謝。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["心曠神怡", "眉開眼笑", "喜出望外"], "answerText": "心曠神怡 / 眉開眼笑 / 喜出望外"}, {"id": "q_99", "type": "fill", "source": "來源：課文《從非洲寄來的信》", "sentence": "我們生活在幸福的環境裏，應該學會[[red]]愛惜和看重[[/red]]所擁有的一切，不要隨意浪費。", "prompt": "請填入課文中的動詞替換紅色部分：", "referenceAnswers": ["珍惜"], "answerText": "珍惜"}, {"id": "q_100", "type": "fill", "source": "來源：課文《神祕禮物》", "sentence": "為了給媽媽一個驚喜，我和弟弟[[red]]放輕手腳、不敢發出聲音地[[/red]]走進客廳佈置。", "prompt": "請填入課文中的成語替換紅色部分：", "referenceAnswers": ["躡手躡腳"], "answerText": "躡手躡腳"}, {"id": "q_101", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "首先，我們到達了小食亭……饑餓的同學在遼闊的桌子上開心地[[red]]吃[[/red]]零食，它們很美味！", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 食不知味", "B. 細嚼慢嚥", "C. 狼吞虎嚥", "D. 垂涎三尺"], "answerIndex": 2, "answerText": "C. 狼吞虎嚥"}, {"id": "q_105", "type": "mc", "source": "來源：黎政諾同學", "sentence": "然後，我們看見色彩繽紛的花朵，[[red]]色彩繽紛[[/red]]的花朵爭妍鬥豔，陣陣花香撲鼻而來。", "prompt": "紅色部分可以用哪個成語替換？", "options": ["A. 美麗的", "B. 灰暗的", "C. 花團錦簇", "D. 五顏六色"], "answerIndex": 2, "answerText": "C. 花團錦簇"}, {"id": "q_108", "type": "fill", "source": "來源：陳正曦同學", "sentence": "最後，我感到興高采烈和[[red]]非常捨不得離開[[/red]]。", "prompt": "請填入一個成語替換紅色部分：", "referenceAnswers": ["依依不捨", "流連忘返"], "answerText": "依依不捨 / 流連忘返"}, {"id": "q_110", "type": "fill", "source": "來源：謝嘉縈同學", "sentence": "一陣清涼的微風迎面吹向我們，帶著泥土和青草的芬芳，令人[[red]]心情開朗、精神愉快[[/red]]。", "prompt": "請填入一個四字成語替換紅色部分（提示：心＿神＿）：", "referenceAnswers": ["心曠神怡"], "answerText": "心曠神怡"}], "level2": [{"id": "q_1", "type": "mc", "source": "來源：無署名同學", "sentence": "[[red]]上個星期六，我們在今天清大早[[/red]]，一起去坐巴士去九龍的商場買玩具。", "prompt": "紅色部分的時間詞語前後矛盾，哪一句改寫最正確流暢？", "options": ["A. 我們一起去坐巴士買玩具在上個星期六今天。", "B. 今天大清早，我們上個星期六一起去坐巴士買玩具。", "C. 在今天清大早的上個星期六，我們一起去買玩具。", "D. 上個星期六大清早，我們一起乘搭巴士去九龍的商場買玩具。"], "answerIndex": 3, "answerText": "D. 上個星期六大清早，我們一起乘搭巴士去九龍的商場買玩具。"}, {"id": "q_2", "type": "mc", "source": "來源：馮若婻同學", "sentence": "[[red]]工作人員派了很多活動[[/red]]，半小時後，我和媽媽去小店買了點三文治吃。", "prompt": "紅色部分的動賓搭配不當，選出修改後最通順的句子：", "options": ["A. 工作人員安排了許多有趣的活動，半小時後，我和媽媽到小店買三文治充飢。", "B. 工作人員給了很多活動，半小時後，我和媽媽去小店吃三文治。", "C. 工作人員派發了很多活動後，半小時後我和媽媽去買三文治。", "D. 我和媽媽半小時後去買三文治，因為工作人員派活動。"], "answerIndex": 0, "answerText": "A. 工作人員安排了許多有趣的活動，半小時後，我和媽媽到小店買三文治充飢。"}, {"id": "q_3", "type": "mc", "source": "來源：無署名同學", "sentence": "[[red]]這次經歷讓我學到熱心助人。[[/red]]", "prompt": "紅色部分的句子成分殘缺，哪一句改寫最完整？", "options": ["A. 熱心助人讓我學到這次經歷。", "B. 這次經歷，學到熱心助人。", "C. 這次難忘的經歷，讓我深刻體會到「助人為快樂之本」的道理。", "D. 這次經歷讓我學到熱心助人了。"], "answerIndex": 2, "answerText": "C. 這次難忘的經歷，讓我深刻體會到「助人為快樂之本」的道理。"}, {"id": "q_4", "type": "mc", "source": "來源：陳正曦同學", "sentence": "[[red]]這是我最難忘一件事，因為我覺得總會，所以我期望我可去玩再。[[/red]]", "prompt": "紅色部分語序混亂且有漏字，哪一句改寫最通順？", "options": ["A. 這是我最難忘的一件事，因為這次旅程充滿歡樂，所以我期望下次能再和家人一起來玩。", "B. 因為我覺得總會，所以這是我最難忘一件事，我期望去玩再。", "C. 我期望我可去玩再，這是我最難忘一件事。", "D. 這是我最難忘一件事，因為我覺得總會開心，所以我期望我可再去玩再。"], "answerIndex": 0, "answerText": "A. 這是我最難忘的一件事，因為這次旅程充滿歡樂，所以我期望下次能再和家人一起來玩。"}, {"id": "q_5", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "[[red]]覺得很難忘，因為我可以和家人一起玩機動遊戲和吃雪條，我期望可以和爸爸媽媽再去多一次迪士尼樂園玩！[[/red]]", "prompt": "紅色部分缺少主語且口語化，哪一句改寫最得體？", "options": ["A. 迪士尼樂園很難忘，因為我可以玩機動遊戲，期望再去多一次玩。", "B. 這次遊覽令我非常難忘，因為我能與家人共度快樂的親子時光，我期盼將來能再次與爸媽重遊迪士尼樂園。", "C. 很難忘的一次，因為玩機動遊戲和吃雪條，希望爸爸媽媽帶我再去多一次。", "D. 我覺得很難忘，因為我可以和家人一起玩機動遊戲和吃雪條，期望再去多一次。"], "answerIndex": 1, "answerText": "B. 這次遊覽令我非常難忘，因為我能與家人共度快樂的親子時光，我期盼將來能再次與爸媽重遊迪士尼樂園。"}, {"id": "q_6", "type": "mc", "source": "來源：周栩深同學", "sentence": "[[red]]拿獎牌的時候，我不禁為自己流下一滴淚。[[/red]]", "prompt": "紅色部分「為自己流淚」語意略顯模糊，哪一句改寫更能表達激動與自豪之情？", "options": ["A. 接過獎牌的那一刻，我激動得熱淚盈眶，為自己一直以來的堅持感到無比自豪。", "B. 拿獎牌的時候，我不禁為自己哭了出來。", "C. 拿獎牌的時候，我流了一滴眼淚在自己身上。", "D. 我拿獎牌的時候，不禁流下一滴傷心的淚。"], "answerIndex": 0, "answerText": "A. 接過獎牌的那一刻，我激動得熱淚盈眶，為自己一直以來的堅持感到無比自豪。"}, {"id": "q_7", "type": "mc", "source": "來源：崔俊浩同學", "sentence": "[[red]]我們去酒店然後去吃日本的自助餐很好吃，依家我們坐船去小豆島。[[/red]]", "prompt": "紅色部分句式鬆散且連接詞不當，哪一句改寫最流暢？", "options": ["A. 我們先到酒店放下行李，然後享用了一頓美味的日式自助餐，接著便乘船前往小豆島遊覽。", "B. 我們先去酒店，然後自助餐很好吃，加我們去小豆島。", "C. 我們去酒店然後吃日本自助餐很好吃，加上我們坐船去小豆島。", "D. 我們去酒店吃自助餐很好吃，加坐船去小豆島。"], "answerIndex": 0, "answerText": "A. 我們先到酒店放下行李，然後享用了一頓美味的日式自助餐，接著便乘船前往小豆島遊覽。"}, {"id": "q_8", "type": "mc", "source": "來源：謝嘉縈同學", "sentence": "[[red]]就是讓她贏一次，我兩個邀請樂潼的媽媽來當老師說：「再一次，這次，我們用四十分來當贏。」[[/red]]", "prompt": "紅色部分人稱代詞及語意表達混亂，哪一句改寫最清晰？", "options": ["A. 讓她贏一次，我兩個說再一次用四十分來當贏。", "B. 我們兩個邀請媽媽來當老師，說這次用四十分來當贏讓她贏一次。", "C. 就是讓她贏一次，我兩個請樂潼媽媽當老師說用四十分來當贏。", "D. 為了讓樂潼贏一次，我們倆邀請了樂潼的媽媽當裁判，並提議：「我們再玩一局，這次誰先達到四十分就算勝出。」"], "answerIndex": 3, "answerText": "D. 為了讓樂潼贏一次，我們倆邀請了樂潼的媽媽當裁判，並提議：「我們再玩一局，這次誰先達到四十分就算勝出。」"}, {"id": "q_9", "type": "mc", "source": "來源：葉宇程同學", "sentence": "[[red]]同時學到如果驕傲，就成績就會衰退的道理。[[/red]]", "prompt": "紅色部分「就」字重複，且「成績衰退」搭配不當，哪一句改寫最好？", "options": ["A. 同時，我也深刻領悟到「謙虛使人進步，驕傲使人退步」的道理。", "B. 同時學到驕傲的話，就成績就會變差的道理。", "C. 同時學到如果驕傲，就成績退步的道理。", "D. 同時學到如果驕傲，成績就會衰退的道理。"], "answerIndex": 0, "answerText": "A. 同時，我也深刻領悟到「謙虛使人進步，驕傲使人退步」的道理。"}, {"id": "q_10", "type": "mc", "source": "來源：陳正曦同學", "sentence": "[[red]]首先我們在飲食方面，我們自己吃自己的分量，不要吃剩，因為我們要減少製造垃圾。[[/red]]", "prompt": "紅色部分「我們」重複出現三次且略顯囉嗦，哪一句改寫最簡潔有力？", "options": ["A. 首先在飲食方面，我們自己吃自己的分量，不要吃剩製造垃圾。", "B. 首先，在飲食方面，我們應該按自己的食量點餐，避免吃剩食物，從而減少製造廚餘。", "C. 首先我們在飲食方面，自己吃自己分量，不要吃剩，因為減少垃圾。", "D. 我們在飲食方面，首先我們不要吃剩自己分量，減少垃圾。"], "answerIndex": 1, "answerText": "B. 首先，在飲食方面，我們應該按自己的食量點餐，避免吃剩食物，從而減少製造廚餘。"}, {"id": "q_11", "type": "mc", "source": "來源：馮若婻同學", "sentence": "[[red]]如果人們不達成「綠色家居生活」，地球便會受污染。[[/red]]", "prompt": "紅色部分「達成……生活」搭配不當，應改為哪一個動詞最準確？", "options": ["A. 如果人們不做到達成「綠色家居生活」，地球便會受污染。", "B. 如果人們不成功「綠色家居生活」，地球便會受污染。", "C. 如果人們不實踐「綠色家居生活」，地球便會遭受嚴重的污染。", "D. 如果人們不完成「綠色家居生活」，地球便會受污染。"], "answerIndex": 2, "answerText": "C. 如果人們不實踐「綠色家居生活」，地球便會遭受嚴重的污染。"}, {"id": "q_12", "type": "mc", "source": "來源：黎政諾同學", "sentence": "[[red]]我們需要呼籲市民如果早上使用天然光，因為有太陽光，便可以減少使用電燈。[[/red]]", "prompt": "紅色部分關聯詞結構殘缺（「如果……」沒有對應結果），哪一句改寫最通順？", "options": ["A. 如果早上使用天然光，因為有太陽光，我們呼籲市民減少電燈。", "B. 我們需要呼籲市民如果早上使用天然光，因為太陽光減少電燈。", "C. 我們應該呼籲市民在早上多善用天然光線，既然有充足的太陽光，便可以減少開燈，從而節約能源。", "D. 我們需要呼籲市民早上用天然光，如果因為太陽光便減少電燈。"], "answerIndex": 2, "answerText": "C. 我們應該呼籲市民在早上多善用天然光線，既然有充足的太陽光，便可以減少開燈，從而節約能源。"}, {"id": "q_13", "type": "mc", "source": "來源：無署名同學", "sentence": "[[red]]例如，我們破損的衣服可以給親友，不要浪費衣服，這樣可以減少資源消耗。[[/red]]", "prompt": "紅色部分邏輯不合常理（破損的衣服不宜直接送給親友），哪一句改寫最合理？", "options": ["A. 例如，我們破爛的衣服可以送給親友穿，不要浪費衣服。", "B. 例如，我們破損的衣服可以丟給親友，減少資源消耗。", "C. 例如，我們可以把仍然新淨但已不合身的衣服轉贈給親友，而破損的衣物則可改造成抹布，避免浪費資源。", "D. 我們破損的衣服給親友，不要浪費，減少消耗。"], "answerIndex": 2, "answerText": "C. 例如，我們可以把仍然新淨但已不合身的衣服轉贈給親友，而破損的衣物則可改造成抹布，避免浪費資源。"}, {"id": "q_14", "type": "mc", "source": "來源：課文《詩意洋溢的流水響》", "sentence": "[[red]]山道上是人，水塘邊是人。歡笑聲與喧鬧聲不絕於耳。[[/red]]", "prompt": "若要運用「無論……還是……都……」重組句子以增強氣勢，哪一句最好？", "options": ["A. 無論山道上是人，還是水塘邊是人，歡笑聲與喧鬧聲都不絕於耳。", "B. 山道上無論是人，水塘邊還是人，歡笑聲不絕於耳。", "C. 無論是蜿蜒的山道上，還是平靜的水塘邊，都擠滿了遊人，歡笑聲與喧鬧聲不絕於耳。", "D. 無論山道還是水塘，都是人，歡笑聲喧鬧聲不絕於耳。"], "answerIndex": 2, "answerText": "C. 無論是蜿蜒的山道上，還是平靜的水塘邊，都擠滿了遊人，歡笑聲與喧鬧聲不絕於耳。"}, {"id": "q_15", "type": "fill", "source": "來源：馮若婻同學", "sentence": "[[red]]我們吃完晚餐後，想吃東西，媽媽帶我們去便利店。[[/red]]", "prompt": "請使用關聯詞「雖然……但是……」重組並潤飾紅色句子：", "referenceAnswers": ["雖然我們剛吃完晚飯，但是我和姐姐還有點嘴饞，於是媽媽便帶我們到便利店選購零食。"], "answerText": "雖然我們剛吃完晚飯，但是我和姐姐還有點嘴饞，於是媽媽便帶我們到便利店選購零食。"}, {"id": "q_16", "type": "fill", "source": "來源：林禮言同學", "sentence": "[[red]]因為媽媽、爸爸和妹妹都給我很多禮物，我覺得今天是我最難忘的韓國旅行，十分快樂和感激。[[/red]]", "prompt": "請改寫紅色句子，把「我覺得今天是我最難忘的韓國旅行」修改得更通順（注意「今天」與「旅行」的搭配）：", "referenceAnswers": ["收到爸媽和妹妹精心準備的生日禮物，我感到無比快樂與感激，這趟韓國之旅也成了我最難忘的回憶。"], "answerText": "收到爸媽和妹妹精心準備的生日禮物，我感到無比快樂與感激，這趟韓國之旅也成了我最難忘的回憶。"}, {"id": "q_17", "type": "fill", "source": "來源：李雅之同學", "sentence": "[[red]]幸好我的家人看到我的房間很多蟑螂，他們就合力趕走牠。[[/red]]", "prompt": "請修飾紅色句子，加入具體的動作或神態描寫，使畫面更生動：", "referenceAnswers": ["幸好家人發現我房間裏有蟑螂出沒，大家立刻齊心合力、拿著工具把牠們徹底趕走。"], "answerText": "幸好家人發現我房間裏有蟑螂出沒，大家立刻齊心合力、拿著工具把牠們徹底趕走。"}, {"id": "q_18", "type": "fill", "source": "來源：余家騫同學", "sentence": "[[red]]雖然我到小明家遲到了，但是我幫助了別人，今天真是個難忘的一天啊！[[/red]]", "prompt": "請修飾紅色句子，使因果與轉折關係更自然（提示：將「真是個難忘的一天」改為更通順的表達）：", "referenceAnswers": ["雖然我因此遲到了，未能準時抵達小明家，但能夠及時幫助受傷的老伯伯，這真是令我難忘而有意義的一天啊！"], "answerText": "雖然我因此遲到了，未能準時抵達小明家，但能夠及時幫助受傷的老伯伯，這真是令我難忘而有意義的一天啊！"}, {"id": "q_19", "type": "fill", "source": "來源：陳正曦同學", "sentence": "[[red]]我們可以減少浪費和適量點餐，我們吃不完的食物，就不要叫外賣，避免浪費。[[/red]]", "prompt": "請精簡紅色句子中重複的詞語（「浪費」、「我們」），使其更流暢：", "referenceAnswers": ["我們外出用餐時應該按食量點餐，切勿眼闊肚窄；若吃不完便應打包帶走，避免造成食物浪費。"], "answerText": "我們外出用餐時應該按食量點餐，切勿眼闊肚窄；若吃不完便應打包帶走，避免造成食物浪費。"}, {"id": "q_20", "type": "fill", "source": "來源：陳煥庭同學", "sentence": "[[red]]因為我們要把不需要的電器關上，例如電腦、手提電話和風扇等，就能節約能源。[[/red]]", "prompt": "紅色句子誤用了「因為……就能……」，請改用「只要……便能……」重組句子：", "referenceAnswers": ["只要我們養成隨手關掉閒置電器（如電腦、風扇等）的好習慣，便能有效節約能源。"], "answerText": "只要我們養成隨手關掉閒置電器（如電腦、風扇等）的好習慣，便能有效節約能源。"}, {"id": "q_21", "type": "fill", "source": "來源：周栩深同學", "sentence": "[[red]]最後，我們都要在衣服方面，我們可以買適量的衣服，減少浪費。[[/red]]", "prompt": "紅色句子出現「我們……我們……」重複且缺少動詞，請重新改寫：", "referenceAnswers": ["最後，在衣着方面，我們應該按實際需要購買適量的衣物，減少不必要的浪費。"], "answerText": "最後，在衣着方面，我們應該按實際需要購買適量的衣物，減少不必要的浪費。"}, {"id": "q_22", "type": "fill", "source": "來源：無署名同學", "sentence": "[[red]]總括而言，我們可以從衣、食、住三方面實行綠色家居生活。如果我們能做到以上方法，便可以過在「綠色家居」生活。[[/red]]", "prompt": "紅色句子末句「過在『綠色家居』生活」語法不通，請修改整段話：", "referenceAnswers": ["總括而言，我們可以從衣、食、住三方面實踐綠色家居生活。只要大家能堅持做到以上方法，便能享受健康環保的綠色生活。"], "answerText": "總括而言，我們可以從衣、食、住三方面實踐綠色家居生活。只要大家能堅持做到以上方法，便能享受健康環保的綠色生活。"}, {"id": "q_23", "type": "fill", "source": "來源：無署名同學", "sentence": "[[red]]此外在家居方面，我們可以節約能源，例如在適應的溫度下可以不開空調，以減少用電。[[/red]]", "prompt": "紅色句子中的「適應的溫度」用詞不當（應為「涼爽」或「舒適」），請改寫整句：", "referenceAnswers": ["此外，在家居方面，我們可以積極節約能源，例如在天氣涼爽、氣溫舒適時不開冷氣機，改用電風扇以減少耗電。"], "answerText": "此外，在家居方面，我們可以積極節約能源，例如在天氣涼爽、氣溫舒適時不開冷氣機，改用電風扇以減少耗電。"}, {"id": "q_24", "type": "fill", "source": "來源：無署名同學", "sentence": "[[red]]如果我們養成這些好習慣，便能減少污染，保護地球，讓地球變得美麗乾淨。[[/red]]", "prompt": "請使用「不僅……還……」改寫紅色句子，增強語氣：", "referenceAnswers": ["如果每個人都能養成這些環保好習慣，不僅能減少環境污染，還能守護我們美麗的地球，讓家園重現潔淨與生機。"], "answerText": "如果每個人都能養成這些環保好習慣，不僅能減少環境污染，還能守護我們美麗的地球，讓家園重現潔淨與生機。"}, {"id": "q_25", "type": "fill", "source": "來源：羅裕珽同學", "sentence": "[[red]]如果大家不實行「綠色家居生活」，便會令地球的氣溫上升，危害生命，所以大家為地球出一分力吧！[[/red]]", "prompt": "請把紅色句子改寫成更有感染力的反問句（提示：難道我們不應該……嗎？）：", "referenceAnswers": ["如果大家漠視「綠色家居生活」，全球暖化便會加劇並危及人類生存。難道我們不應該立即行動，為保護地球出一分力嗎？"], "answerText": "如果大家漠視「綠色家居生活」，全球暖化便會加劇並危及人類生存。難道我們不應該立即行動，為保護地球出一分力嗎？"}, {"id": "q_26", "type": "fill", "source": "來源：無署名同學", "sentence": "[[red]]離開屋企時記得檢查還有電燈沒關掉，如有，立刻關掉，這樣就能減少不必要浪費。[[/red]]", "prompt": "紅色句子含有粵語口語「屋企」，且語意略顯囉嗦，請改寫為規範書面語：", "referenceAnswers": ["離開家門前，我們應該仔細檢查所有電燈是否已經關妥；若發現仍有電燈亮着，便應立即關掉，以免浪費電力。"], "answerText": "離開家門前，我們應該仔細檢查所有電燈是否已經關妥；若發現仍有電燈亮着，便應立即關掉，以免浪費電力。"}, {"id": "q_30", "type": "mc", "source": "來源：陳正曦同學", "sentence": "[[red]]我連忙向老師解釋，老師稱讚我說：「你真是一個樂於助人的人。」我為此感到助人為快樂之本。[[/red]]", "prompt": "紅色部分末句「感到助人為快樂之本」動賓搭配不當，哪一句改寫最通順？", "options": ["A. 我向老師解釋後，老師稱讚我，我為此感到快樂助人為快樂之本。", "B. 我連忙向老師解釋，老師稱讚我樂於助人，我感到助人為快樂之本。", "C. 我連忙向老師解釋原委，老師聽後稱讚我是個樂於助人的好孩子，這讓我深刻體會到「助人為快樂之本」的道理。", "D. 老師稱讚我真是一個樂於助人的人，我感到助人為快樂之本的道理。"], "answerIndex": 2, "answerText": "C. 我連忙向老師解釋原委，老師聽後稱讚我是個樂於助人的好孩子，這讓我深刻體會到「助人為快樂之本」的道理。"}, {"id": "q_31", "type": "mc", "source": "來源：陳煥庭同學", "sentence": "[[red]]我送了老爺爺回家後，他感激地說：「幸好你可以帶我回家，謝謝！」時間不早了，已經七時半了，所以我沒有被媽媽責罵了。[[/red]]", "prompt": "紅色部分因果邏輯混亂（「時間不早了」應是會被責罵的原因，而非沒有被責罵的原因），哪一句改寫最合理？", "options": ["A. 雖然老爺爺說謝謝，但是已經七時半了，所以我沒有被媽媽責罵了。", "B. 我送了老爺爺回家後，已經七時半了，因為時間不早所以媽媽沒有責罵我。", "C. 我把老爺爺安全送回家後，他感激地連聲道謝。雖然我因此到七時半才回家，但媽媽聽了我的解釋後，不但沒有責罵我，還稱讚我熱心助人。", "D. 時間不早了，已經七時半了，所以我沒有被媽媽責罵，老爺爺感激地說謝謝。"], "answerIndex": 2, "answerText": "C. 我把老爺爺安全送回家後，他感激地連聲道謝。雖然我因此到七時半才回家，但媽媽聽了我的解釋後，不但沒有責罵我，還稱讚我熱心助人。"}, {"id": "q_32", "type": "mc", "source": "來源：周栩深同學", "sentence": "[[red]]我再走遍了商場每個角落，都找不到，我心想「我多次已經用了全力幫助婆婆都找不到！」[[/red]]", "prompt": "紅色部分「多次」與「已經」語序混亂，哪一句改寫最自然流暢？", "options": ["A. 我心想我多次已經用了全力，在商場每個角落都找不到婆婆的手機。", "B. 我已經多次用了全力幫助婆婆，在商場每個角落都找不到手機。", "C. 我走遍了商場的每一個角落，卻依然一無所獲，心想：「我已經竭盡全力幫忙尋找了，怎麼還是找不到呢？」", "D. 我再走遍了商場每個角落都找不到，心想我多次已經用了全力都找不到。"], "answerIndex": 2, "answerText": "C. 我走遍了商場的每一個角落，卻依然一無所獲，心想：「我已經竭盡全力幫忙尋找了，怎麼還是找不到呢？」"}, {"id": "q_33", "type": "mc", "source": "來源：夏苡恩同學", "sentence": "[[red]]最後，她家長表示感謝，就送給我雪糕吃！那一刻真的是助人為快樂之本，我感到愉快和難忘。[[/red]]", "prompt": "紅色部分「那一刻真的是助人為快樂之本」搭配不當，哪一句改寫最得體？", "options": ["A. 她家長送給我雪糕吃，我感到愉快和難忘，那一刻真的是助人為快樂之本。", "B. 那一刻真的是助人為快樂之本，因為她家長送雪糕給我吃，感到愉快。", "C. 最後她家長感謝我，送我雪糕吃，那一刻真的是助人為快樂之本，我很愉快。", "D. 最後，小女孩的家長再三向我道謝，還買了一杯雪糕送給我。那一刻，我真切體會到「助人為快樂之本」的真諦，心裏既愉快又難忘。"], "answerIndex": 3, "answerText": "D. 最後，小女孩的家長再三向我道謝，還買了一杯雪糕送給我。那一刻，我真切體會到「助人為快樂之本」的真諦，心裏既愉快又難忘。"}, {"id": "q_34", "type": "mc", "source": "來源：許家振同學", "sentence": "[[red]]於是他走上前並彎下腰撥開草叢幫助尋找。然後我在長椅底找到眼鏡並交給他。[[/red]]", "prompt": "紅色部分人稱代詞混亂（前句誤用「他」，後句變回「我」），哪一句改寫最正確？", "options": ["A. 於是我走上前撥開草叢尋找，然後他在長椅底找到眼鏡並交給我。", "B. 於是他走上前撥開草叢尋找，然後我在長椅底找到眼鏡交給他。", "C. 於是我連忙走上前，彎下腰撥開草叢仔細尋找；不久，我終於在長椅底下發現了眼鏡，並立刻交還給小明。", "D. 他走上前彎下腰尋找眼鏡，然後我在長椅底找到並交給他。"], "answerIndex": 2, "answerText": "C. 於是我連忙走上前，彎下腰撥開草叢仔細尋找；不久，我終於在長椅底下發現了眼鏡，並立刻交還給小明。"}, {"id": "q_35", "type": "mc", "source": "來源：黎政諾同學", "sentence": "[[red]]因為我們學到助人為快樂之本，所以我們也很開心。[[/red]]", "prompt": "紅色部分因果關係倒置（應是「幫助別人感到開心，從而領悟道理」），哪一句改寫最通順？", "options": ["A. 因為學到助人為快樂之本，所以我們幫助老公公做家務很開心。", "B. 能夠在老人院幫助有需要的長者，我們感到無比快樂，也深刻領悟到「助人為快樂之本」的道理。", "C. 因為我們學到助人為快樂之本，所以我們在老人院做義工很開心。", "D. 我們也很開心，因為我們學到助人為快樂之本這個道理。"], "answerIndex": 1, "answerText": "B. 能夠在老人院幫助有需要的長者，我們感到無比快樂，也深刻領悟到「助人為快樂之本」的道理。"}, {"id": "q_36", "type": "mc", "source": "來源：羅裕珽同學", "sentence": "[[red]]我幫助他後我既快樂，又歡歡喜喜，真是舉一反三！[[/red]]", "prompt": "紅色部分誤用成語「舉一反三」（指善於類推），且「快樂」與「歡歡喜喜」語意重複，哪一句改寫最恰當？", "options": ["A. 幫助老伯伯之後，我不僅幫助了別人，自己也收穫了滿滿的快樂，真是一舉兩得！", "B. 我幫助他後既開心又快樂，真是舉一反三！", "C. 我幫助他後既快樂又歡歡喜喜，真是舉一反三的好事！", "D. 幫助他後我歡歡喜喜，真是舉一反三地快樂！"], "answerIndex": 0, "answerText": "A. 幫助老伯伯之後，我不僅幫助了別人，自己也收穫了滿滿的快樂，真是一舉兩得！"}, {"id": "q_37", "type": "mc", "source": "來源：李詠嵐同學", "sentence": "[[red]]昨天在繁華又陽光普照的早上乘搭的士回家的路上，我在地上看到一個完好無缺的卡套。[[/red]]", "prompt": "紅色部分存在邏輯矛盾（乘搭的士時無法看到地上細小的卡套）且「繁華的早上」搭配不當，哪一句改寫最合理？", "options": ["A. 昨天在繁華又陽光普照的早上走路回家時，我在地上看到一個卡套。", "B. 昨天早上乘搭的士時，我在繁華的地上看到一個完好無缺的卡套。", "C. 昨天陽光普照的早上，我乘搭的士走路回家，在地上看到卡套。", "D. 昨天早上，陽光明媚，我在步行回家的路上，無意中發現地上有一個完好無缺的卡套。"], "answerIndex": 3, "answerText": "D. 昨天早上，陽光明媚，我在步行回家的路上，無意中發現地上有一個完好無缺的卡套。"}, {"id": "q_38", "type": "fill", "source": "來源：崔俊浩同學", "sentence": "[[red]]我在日本玩看見有一位老人家跌倒，我立刻打電話報警。[[/red]]", "prompt": "請在紅色句子中加入關聯詞「正當……突然……」及神態描寫，使情節更緊湊：", "referenceAnswers": ["正當我在日本旅遊、欣賞風景時，突然看見一位老人家不慎跌倒在地上，我頓時大吃一驚，立刻拿出手機報警求助。"], "answerText": "正當我在日本旅遊、欣賞風景時，突然看見一位老人家不慎跌倒在地上，我頓時大吃一驚，立刻拿出手機報警求助。"}, {"id": "q_39", "type": "fill", "source": "來源：馮若婻同學", "sentence": "[[red]]我們問候了很多路人，但沒有一個人籌款，不過我和媽媽從來沒有放棄。[[/red]]", "prompt": "紅色句子中「問候」及「籌款」用詞不當（應為「詢問」、「買旗」），且「但」與「不過」重複，請改寫整句：", "referenceAnswers": ["我們禮貌地詢問了許多路人是否願意買旗，雖然起初沒有人停下腳步，但我和媽媽始終沒有放棄。"], "answerText": "我們禮貌地詢問了許多路人是否願意買旗，雖然起初沒有人停下腳步，但我和媽媽始終沒有放棄。"}, {"id": "q_40", "type": "fill", "source": "來源：林曉玥同學", "sentence": "[[red]]我看到老伯伯不知所措地在行人路上徘徊，我心想：不知道他是不是有地方想去？[[/red]]", "prompt": "請修飾紅色句子，加入對老伯伯外貌或神態的細緻描寫：", "referenceAnswers": ["我看見一位白髮蒼蒼的老伯伯正一臉疑惑地站在行人路上東張西望、來回徘徊，心想：他是不是迷路了呢？"], "answerText": "我看見一位白髮蒼蒼的老伯伯正一臉疑惑地站在行人路上東張西望、來回徘徊，心想：他是不是迷路了呢？"}, {"id": "q_41", "type": "fill", "source": "來源：林峻羽同學", "sentence": "[[red]]我上前問：「你為什麼笑？」他說：「我跟媽媽走失了。」[[/red]]", "prompt": "紅色句子中的「為什麼笑」顯然是錯別字（應為「哭」），請修改並加入動作神態描寫：", "referenceAnswers": ["我連忙走上前，輕聲問道：「小朋友，你為甚麼哭得這麼傷心？」他一邊抹眼淚，一邊抽噎着說：「我和媽媽走失了。」"], "answerText": "我連忙走上前，輕聲問道：「小朋友，你為甚麼哭得這麼傷心？」他一邊抹眼淚，一邊抽噎着說：「我和媽媽走失了。」"}, {"id": "q_42", "type": "fill", "source": "來源：劉諾謙同學", "sentence": "[[red]]我去了公園尋找，我找了三十分鐘也找不到，當我回去長椅時，發現她臉色非常蒼白。[[/red]]", "prompt": "請使用關聯詞「雖然……但是……」重組紅色句子，突出尋找的艱辛與婆婆的焦急：", "referenceAnswers": ["雖然我在公園裏四處奔波、仔細尋找了整整三十分鐘，但依然一無所獲；當我回到長椅旁時，只見婆婆臉色蒼白，顯得十分焦急。"], "answerText": "雖然我在公園裏四處奔波、仔細尋找了整整三十分鐘，但依然一無所獲；當我回到長椅旁時，只見婆婆臉色蒼白，顯得十分焦急。"}, {"id": "q_43", "type": "fill", "source": "來源：李雅之同學", "sentence": "[[red]]我看見後立刻站起來請老伯伯坐我的座位，雖然我要站着，但內心感到很開心。[[/red]]", "prompt": "請修飾紅色句子，把「很開心」替換為更深刻的內心感受（不接受淺白詞語）：", "referenceAnswers": ["我見狀立刻站起身，主動把座位讓給老伯伯；雖然接下來一路都要站着，但我的內心卻感到無比欣慰與自豪。"], "answerText": "我見狀立刻站起身，主動把座位讓給老伯伯；雖然接下來一路都要站着，但我的內心卻感到無比欣慰與自豪。"}, {"id": "q_44", "type": "fill", "source": "來源：蘇睿信同學", "sentence": "[[red]]我看見有位小朋友因為地上有水跡而跌倒，他感到非常傷心。[[/red]]", "prompt": "請在紅色句子中加入動作與神態描寫，具體展現小朋友跌倒後痛苦傷心的樣子：", "referenceAnswers": ["我看見一位小弟弟因為踩到地上的積水而滑倒，他坐在地上捂着膝蓋，皺起眉頭放聲大哭，樣子十分可憐。"], "answerText": "我看見一位小弟弟因為踩到地上的積水而滑倒，他坐在地上捂着膝蓋，皺起眉頭放聲大哭，樣子十分可憐。"}, {"id": "q_45", "type": "fill", "source": "來源：王澤峻同學", "sentence": "[[red]]我看見一個小朋友坐在地上大哭，我問：「你怎麼在地上坐哭？」[[/red]]", "prompt": "紅色句子末句「在地上坐哭」語序不順，且缺少關懷的語氣，請改寫整句：", "referenceAnswers": ["我看見一個小男孩正坐在地上放聲大哭，便連忙蹲下身子，溫柔地問道：「小朋友，你為甚麼坐在地上哭呢？」"], "answerText": "我看見一個小男孩正坐在地上放聲大哭，便連忙蹲下身子，溫柔地問道：「小朋友，你為甚麼坐在地上哭呢？」"}, {"id": "q_46", "type": "mc", "source": "來源：夏苡恩同學", "sentence": "上星期二是學校旅行日，當天天氣風和日麗。我們很期待，[[red]]我激動很跳起來[[/red]]。", "prompt": "紅色部分的語序混亂，哪一句改寫最流暢並能表達興奮的心情？", "options": ["A. 我激動很跳高起來。", "B. 我很激動跳起來了。", "C. 我激動得一蹦三尺高，恨不得立刻出發。", "D. 跳起來我很激動。"], "answerIndex": 2, "answerText": "C. 我激動得一蹦三尺高，恨不得立刻出發。"}, {"id": "q_47", "type": "mc", "source": "來源：黎政諾同學", "sentence": "由於地方很擠迫，[[red]]人們像落湯雞一樣[[/red]]。", "prompt": "「落湯雞」形容被水淋濕，用來比喻「地方擠迫」並不恰當。下列哪一句改寫最合理？", "options": ["A. 由於地方很擠迫，人們像小鳥一樣飛來飛去。", "B. 由於地方很擠迫，人們濕淋淋的。", "C. 由於地方十分擠迫，大家擠得像罐頭裡的沙丁魚一樣，動彈不得。", "D. 由於地方很擠迫，人們像猴子一樣爬樹。"], "answerIndex": 2, "answerText": "C. 由於地方十分擠迫，大家擠得像罐頭裡的沙丁魚一樣，動彈不得。"}, {"id": "q_48", "type": "mc", "source": "來源：楊樂潼同學", "sentence": "太陽下山了，[[red]]我們都忘了打乒乓球，忘下了充氣城堡，也忘了快樂的時光[[/red]]。", "prompt": "作者原本想表達「永遠不會忘記」，卻寫反了意思。下列哪一項修改最正確生動？", "options": ["A. 我們忘記了所有活動。", "B. 我們都忘不了打乒乓球的樂趣，忘不了好玩的充氣城堡，更忘不了這段快樂的時光。", "C. 我們很快便忘了快樂的時光。", "D. 我們都忘掉打乒乓球，忘掉快樂的時光。"], "answerIndex": 1, "answerText": "B. 我們都忘不了打乒乓球的樂趣，忘不了好玩的充氣城堡，更忘不了這段快樂的時光。"}, {"id": "q_49", "type": "mc", "source": "來源：劉諾謙同學", "sentence": "然後，[[red]]我們到了一片綠油油的草地，我們在草地上蹦蹦跳跳，我們非常活潑[[/red]]。", "prompt": "紅色句子連續用了三個「我們」，顯得囉嗦。下列哪一句的改寫最精煉生動？", "options": ["A. 我們來到綠油油的草地上，個個像活潑的小兔子般蹦蹦跳跳，草地上頓時充滿了歡聲笑語。", "B. 我們到草地後，我們就開始跳來跳去。", "C. 然後，我們去草地，我們蹦蹦跳跳，我們很開心。", "D. 綠油油的草地很活潑，我們在上面跳。"], "answerIndex": 0, "answerText": "A. 我們來到綠油油的草地上，個個像活潑的小兔子般蹦蹦跳跳，草地上頓時充滿了歡聲笑語。"}, {"id": "q_50", "type": "fill", "source": "來源：余家騫同學", "sentence": "[[red]]籃球跟著腳步蹦蹦跳跳地往前跑，我聽見正在吱吱叫的小鳥，就像正在唱歌的歌手一樣，十分悦耳。[[/red]]", "prompt": "請保留擬人法，並修改前半句不合理的動態描寫，請改寫整句：", "referenceAnswers": ["同學們拍著籃球在球場上奔跑，樹上的小鳥吱吱喳喳地叫著，就像正在唱歌的歌手一樣，歌聲十分悅耳。"], "answerText": "同學們拍著籃球在球場上奔跑，樹上的小鳥吱吱喳喳地叫著，就像正在唱歌的歌手一樣，歌聲十分悅耳。"}, {"id": "q_51", "type": "fill", "source": "來源：林曉玥同學", "sentence": "[[red]]首先，我們到達了大棠，就看見很多車輛正在駕駛。[[/red]]", "prompt": "「車輛正在駕駛」用詞不當，請把停車場裡排滿五顏六色旅遊巴的景象改寫成一個比喻句：", "referenceAnswers": ["我們到達大棠時，看見停車場裡停滿了五顏六色的旅遊巴，遠看就像一條條色彩繽紛的巨龍。"], "answerText": "我們到達大棠時，看見停車場裡停滿了五顏六色的旅遊巴，遠看就像一條條色彩繽紛的巨龍。"}, {"id": "q_52", "type": "fill", "source": "來源：周栩深同學", "sentence": "[[red]]最後，我們去了看漂亮的花兒。當它們被微風吹過時，它們會跟我揮手；當它們被強風吹過時，它們會跳舞，很生動。[[/red]]", "prompt": "請刪去重複的「它們」和口語化的「很生動」，讓這句擬人句更流暢優美：", "referenceAnswers": ["最後，我們去觀賞漂亮的花兒。微風吹過時，花兒輕輕點頭，彷彿在向我們揮手；強風吹來時，它們便隨風翩翩起舞，姿態十分迷人。"], "answerText": "最後，我們去觀賞漂亮的花兒。微風吹過時，花兒輕輕點頭，彷彿在向我們揮手；強風吹來時，它們便隨風翩翩起舞，姿態十分迷人。"}, {"id": "q_53", "type": "fill", "source": "來源：王澤峻同學", "sentence": "[[red]]運動場十分大，有打籃球、打羽球、乒乓球，和還有一個充空城堡。[[/red]]", "prompt": "請修正錯別字（「羽球」→「羽毛球」、「充空城堡」→「充氣城堡」），刪去贅詞並統一設施名稱：", "referenceAnswers": ["運動場十分寬闊，裡面設有籃球場、羽毛球場和乒乓球桌，還有一座巨大的充氣城堡，讓同學們盡情玩樂。"], "answerText": "運動場十分寬闊，裡面設有籃球場、羽毛球場和乒乓球桌，還有一座巨大的充氣城堡，讓同學們盡情玩樂。"}], "level3": [{"id": "q_1", "type": "paragraph", "source": "來源：陳煥庭同學", "sentence": "[[red]]最後，我依依不捨地離開迪士尼樂園。覺得很難忘，因為我可以和家人一起玩機動遊戲和吃雪條，我期望可以和爸爸媽媽再去多一次迪士尼樂園玩！[[/red]]", "prompt": "請修飾整段文字：1. 修正缺少主語及口語化表達；2. 加入對「親子時光」的深刻感受，使結尾昇華。", "referenceAnswers": ["臨別之際，我依依不捨地向迪士尼樂園揮手告別。這趟歡樂的旅程令我久久不能忘懷，因為它不僅讓我體驗了刺激有趣的機動遊戲，更讓我感受到與家人相伴的溫暖與幸福。這份珍貴的親子回憶，將會永遠珍藏在我的心底。"], "answerText": "臨別之際，我依依不捨地向迪士尼樂園揮手告別。這趟歡樂的旅程令我久久不能忘懷，因為它不僅讓我體驗了刺激有趣的機動遊戲，更讓我感受到與家人相伴的溫暖與幸福。這份珍貴的親子回憶，將會永遠珍藏在我的心底。"}, {"id": "q_2", "type": "paragraph", "source": "來源：葉宇程同學", "sentence": "[[red]]回想起以前，我一直對考試有信心，想不到，已暗暗地變成驕傲，令我的成績不理想。這次的經歷讓我感到後悔和難以忘懷，同時學到如果驕傲，就成績就會衰退的道理。[[/red]]", "prompt": "請提升整段文字：1. 修正語病；2. 運用「謙虛使人進步，驕傲使人落後」等格言昇華主題反思。", "referenceAnswers": ["反思過去，我過往的自信不知不覺間演變成了盲目的驕傲，最終導致這次考試失利。這次沉重的教訓雖然令我懊悔不已，卻也讓我深刻領悟到「謙虛使人進步，驕傲使人落後」的道理。在未來的學習道路上，我定會戒驕戒躁，腳踏實地前行。"], "answerText": "反思過去，我過往的自信不知不覺間演變成了盲目的驕傲，最終導致這次考試失利。這次沉重的教訓雖然令我懊悔不已，卻也讓我深刻領悟到「謙虛使人進步，驕傲使人落後」的道理。在未來的學習道路上，我定會戒驕戒躁，腳踏實地前行。"}, {"id": "q_3", "type": "paragraph", "source": "來源：陳正曦同學", "sentence": "[[red]]暑假我和家人去了玩機動遊戲。到了遊樂場，我玩了刺激的過山車，實在是太刺激了。我玩了旋轉木馬，實在是太好玩了。我覺得最難忘的遊樂設施是過山車，因為它又刺激又好玩。[[/red]]", "prompt": "請修改整段文字：刪除重複出現的「實在是太……」、「又刺激又好玩」，改用豐富的形容詞和感官描寫來展現遊樂場的歡樂氣氛。", "referenceAnswers": ["今年暑假，我和家人一同前往遊樂場暢玩。一踏進園區，歡笑聲此起彼落。我們先挑戰了驚險萬分的過山車，當列車從高空俯衝而下時，耳邊風聲呼呼作響，令我心跳加速、大呼過癮；接著又乘坐了夢幻的旋轉木馬。其中，過山車的刺激體驗最令我難忘。"], "answerText": "今年暑假，我和家人一同前往遊樂場暢玩。一踏進園區，歡笑聲此起彼落。我們先挑戰了驚險萬分的過山車，當列車從高空俯衝而下時，耳邊風聲呼呼作響，令我心跳加速、大呼過癮；接著又乘坐了夢幻的旋轉木馬。其中，過山車的刺激體驗最令我難忘。"}, {"id": "q_4", "type": "paragraph", "source": "來源：周栩深同學", "sentence": "[[red]]這件事令我非常難忘，我領悟到兩個重要的道理：「一分耕耘，一分收穫」、「勝不驕，敗不餒」。以後，我也會繼續努力。[[/red]]", "prompt": "請擴寫並昇華這個結尾段落，結合前面跆拳道比賽的經歷，具體說明這兩個道理如何激勵自己未來的成長。", "referenceAnswers": ["這次台北跆拳道比賽的勝利令我刻骨銘心，它不僅為我帶來了閃亮的獎牌，更讓我深刻領悟到「一分耕耘，一分收穫」與「勝不驕，敗不餒」的真諦。成功絕非偶然，而是源自日復一日的汗水與堅持。在今後的人生道路上，我定會保持謙遜，勇敢迎接每一個挑戰！"], "answerText": "這次台北跆拳道比賽的勝利令我刻骨銘心，它不僅為我帶來了閃亮的獎牌，更讓我深刻領悟到「一分耕耘，一分收穫」與「勝不驕，敗不餒」的真諦。成功絕非偶然，而是源自日復一日的汗水與堅持。在今後的人生道路上，我定會保持謙遜，勇敢迎接每一個挑戰！"}, {"id": "q_5", "type": "paragraph", "source": "來源：夏苡恩同學", "sentence": "[[red]]最後，我和妹妹的生日會完結了！我和朋友們說再見了！真是難忘的一天呀！[[/red]]", "prompt": "這個結尾過於簡短且連用三個感歎號，顯得平淡。請加入場面描寫（如夕陽、笑聲）及內心感恩之情，豐富結尾段落。", "referenceAnswers": ["歡樂的時光總是過得特別快，不知不覺間，我和妹妹的生日會已接近尾聲。夕陽西下，我們依依不捨地與朋友們揮手道別。看著滿桌的禮物和家人溫暖的笑臉，我心中充滿了感激。這真是充滿愛與歡笑、令我永生難忘的一天！"], "answerText": "歡樂的時光總是過得特別快，不知不覺間，我和妹妹的生日會已接近尾聲。夕陽西下，我們依依不捨地與朋友們揮手道別。看著滿桌的禮物和家人溫暖的笑臉，我心中充滿了感激。這真是充滿愛與歡笑、令我永生難忘的一天！"}, {"id": "q_6", "type": "paragraph", "source": "來源：黎政諾同學", "sentence": "[[red]]這件事讓我感到又緊張又驚訝，還難忘和傷心，但又讓我明白到原來「塞翁失馬，焉知非福」實在是一次難忘的參觀！[[/red]]", "prompt": "請修飾整段文字：理順「緊張、驚訝、傷心」等情緒的轉折邏輯，並清晰闡述為何失去糖果反而是件好事。", "referenceAnswers": ["這次在新加坡動物園被猴子搶走糖果的經歷，雖然起初讓我既驚慌又難過，但聽了媽媽的一番話後，我卻豁然開朗，明白到少吃糖果反而有益健康。這件事讓我深刻體會到「塞翁失馬，焉知非福」的智慧，真是一次既有趣又富有啟發性的參觀！"], "answerText": "這次在新加坡動物園被猴子搶走糖果的經歷，雖然起初讓我既驚慌又難過，但聽了媽媽的一番話後，我卻豁然開朗，明白到少吃糖果反而有益健康。這件事讓我深刻體會到「塞翁失馬，焉知非福」的智慧，真是一次既有趣又富有啟發性的參觀！"}, {"id": "q_7", "type": "paragraph", "source": "來源：劉貝瓦同學", "sentence": "[[red]]現在，我明白了「自己不是萬能的，要聽別人的意見」，這件事是我最難忘，也是我獲益良多的一件事。[[/red]]", "prompt": "請結合「手工比賽聽取媽媽指導而奪冠」的經歷，將這段心得改寫得更有說服力與文采。", "referenceAnswers": ["經過這次手工比賽，我終於明白「尺有所短，寸有所長」的道理——個人能力有限，虛心聆聽別人的意見才能精益求精。若非媽媽耐心的指導，我絕不可能在比賽中脫穎而出。這件事不僅令我難忘，更成為我成長路上獲益良多的一課。"], "answerText": "經過這次手工比賽，我終於明白「尺有所短，寸有所長」的道理——個人能力有限，虛心聆聽別人的意見才能精益求精。若非媽媽耐心的指導，我絕不可能在比賽中脫穎而出。這件事不僅令我難忘，更成為我成長路上獲益良多的一課。"}, {"id": "q_8", "type": "paragraph", "source": "來源：蘇睿信同學", "sentence": "[[red]]我將默書簿遞給媽媽。媽媽看了後，發現了真相並說：「沒關係，下次努力就行。」[[/red]]", "prompt": "老師評語指出此處「欠感受段」。請補寫自己向媽媽坦白承認默書不合格後的心理變化，以及對媽媽寬容的感激之情。", "referenceAnswers": ["我懷着忐忑不安的心情，低着頭把默書簿遞給媽媽，並鼓起勇氣坦白承認自己默書不合格。本以為會迎來一頓嚴厲的責罵，想不到媽媽卻溫柔地摸摸我的頭，微笑着說：「沒關係，知錯能改，下次努力就行。」那一刻，我心中的大石終於放下，眼眶不禁濕潤了，暗下決心以後定要誠實面對錯誤、勤奮溫習。"], "answerText": "我懷着忐忑不安的心情，低着頭把默書簿遞給媽媽，並鼓起勇氣坦白承認自己默書不合格。本以為會迎來一頓嚴厲的責罵，想不到媽媽卻溫柔地摸摸我的頭，微笑着說：「沒關係，知錯能改，下次努力就行。」那一刻，我心中的大石終於放下，眼眶不禁濕潤了，暗下決心以後定要誠實面對錯誤、勤奮溫習。"}, {"id": "q_9", "type": "paragraph", "source": "來源：謝嘉縈同學", "sentence": "[[red]]不知不覺就黃昏了，我依依不捨地和她們說再見了。這就是我難忘的地方。這次生日令我感到了家人的愛和對我的關心。[[/red]]", "prompt": "請修飾整段文字：修正「這就是我難忘的地方」的用詞不當（主題是難忘的事／生日），並將友情與親情的溫暖融合在結尾中。", "referenceAnswers": ["不知不覺已到黃昏時分，夕陽把天空染成一片金黃，我依依不捨地與好朋友道別。這場充滿驚喜與歡笑的生日會，不僅讓我感受到朋友間純真的友誼，更讓我深深體會到父母對我無微不至的愛與關懷，成為我記憶中最溫暖的一頁。"], "answerText": "不知不覺已到黃昏時分，夕陽把天空染成一片金黃，我依依不捨地與好朋友道別。這場充滿驚喜與歡笑的生日會，不僅讓我感受到朋友間純真的友誼，更讓我深深體會到父母對我無微不至的愛與關懷，成為我記憶中最溫暖的一頁。"}, {"id": "q_10", "type": "paragraph", "source": "來源：陳正曦同學", "sentence": "[[red]]最後，在衣服方面上，我們把沒有穿過的衣服捐贈別人，我們將衣服放到回收箱，循環再用。如果我不環保，地球會生病。總括而言，我們可以從衣、食和行三方面實踐綠色家居生活。[[/red]]", "prompt": "請修改整段文字：1. 修正「在……方面上」的冗餘及錯別字；2. 注意前文寫的是「食、住、衣」，總結句卻寫成「衣、食、行」，請統一前後結構並加強號召力。", "referenceAnswers": ["最後，在衣物方面，我們可以把閒置但仍然新淨的衣物捐贈給慈善機構，或放進舊衣回收箱循環再用，賦予衣物新生命。總括而言，我們可以從飲食、家居和衣物三方面實踐「綠色家居生活」。地球只有一個，只要每個人都從日常小事做起，便能守護我們美麗的家園！"], "answerText": "最後，在衣物方面，我們可以把閒置但仍然新淨的衣物捐贈給慈善機構，或放進舊衣回收箱循環再用，賦予衣物新生命。總括而言，我們可以從飲食、家居和衣物三方面實踐「綠色家居生活」。地球只有一個，只要每個人都從日常小事做起，便能守護我們美麗的家園！"}, {"id": "q_11", "type": "paragraph", "source": "來源：無署名同學", "sentence": "[[red]]總括而言，我們可以從飲食、家居和衣服三方面實踐綠色家居生活。如果你們想環保的話，便可以實行食、住、衣三方面的方法。[[/red]]", "prompt": "結尾兩句意思完全重複，顯得平淡無力。請刪除重複內容，改寫成一個充滿感染力、呼籲大家立即行動的結尾段落。", "referenceAnswers": ["總括而言，實踐「綠色家居生活」並不困難，只要我們在飲食、家居及衣物三方面多加留意、減少浪費，便能積少成多。保護地球人人有責，讓我們從今天起坐言起行，攜手成為愛護環境的「綠色小先鋒」吧！"], "answerText": "總括而言，實踐「綠色家居生活」並不困難，只要我們在飲食、家居及衣物三方面多加留意、減少浪費，便能積少成多。保護地球人人有責，讓我們從今天起坐言起行，攜手成為愛護環境的「綠色小先鋒」吧！"}, {"id": "q_12", "type": "paragraph", "source": "來源：葉宇程同學", "sentence": "[[red]]現在，地球正面臨嚴重的氣候變化。自二零二六年起，秋季溫度上升了約兩度，這樣會令居住在冰川的動物數量減少，甚至永遠絕種。因為「綠色生活」能減少氣候變化加劇，所以我們才要推行「綠色生活」。[[/red]]", "prompt": "請修飾這個開頭段落：減少「綠色生活」的重複，並運用設問句引出下文，增強文章的吸引力。", "referenceAnswers": ["近年來，地球正面臨嚴峻的氣候危機，全球氣溫持續上升，導致冰川融化，令北極熊等極地動物瀕臨絕種的邊緣。面對這場生態浩劫，我們該如何拯救地球呢？答案正是從日常做起，積極推行「綠色家居生活」！"], "answerText": "近年來，地球正面臨嚴峻的氣候危機，全球氣溫持續上升，導致冰川融化，令北極熊等極地動物瀕臨絕種的邊緣。面對這場生態浩劫，我們該如何拯救地球呢？答案正是從日常做起，積極推行「綠色家居生活」！"}, {"id": "q_13", "type": "paragraph", "source": "來源：課文《詩意洋溢的流水響》", "sentence": "[[red]]綠林環繞的水塘，靜默着不動聲色，安詳如溫婉高貴的女子，不為周圍的人潮所動。平靜的水面宛如一面鏡子，映照着空中悠然的白雲。[[/red]]", "prompt": "請運用「比喻法」和「擬人法」，模仿這段文字描寫一處你見過的美麗自然風景（如公園湖泊、海灘或郊野）。", "referenceAnswers": ["羣山環抱的湖泊靜靜地躺在大地的懷抱裏，宛如一位溫柔嫻靜的少女，不為微風所驚擾。清澈如鏡的湖面，清晰地倒映着蔚藍的天空與悠然飄過的白雲，美得令人陶醉。"], "answerText": "羣山環抱的湖泊靜靜地躺在大地的懷抱裏，宛如一位溫柔嫻靜的少女，不為微風所驚擾。清澈如鏡的湖面，清晰地倒映着蔚藍的天空與悠然飄過的白雲，美得令人陶醉。"}, {"id": "q_14", "type": "paragraph", "source": "來源：陳正曦同學", "sentence": "[[red]]一個月前，我看見一個提着環保袋的老婆婆走得很慢，因為老婆婆的袋裏有很多水果，所以我扶她過馬路。老婆婆的環保袋很重，她很痛苦，所以我更小心翼翼地扶她過馬路。[[/red]]", "prompt": "請提升整段文字：減少「老婆婆」、「環保袋」、「過馬路」的重複，加入動作與神態描寫，使畫面更生動感人。", "referenceAnswers": ["一個月前，我在利東街路口看見一位白髮蒼蒼的老婆婆，她一手拄着拐杖，一手提着裝滿水果的沉重環保袋，步履蹣跚地準備過馬路。看著她眉頭緊鎖、走得十分吃力的樣子，我立刻上前伸出援手，小心翼翼地攙扶着她一步步安全地走過馬路。"], "answerText": "一個月前，我在利東街路口看見一位白髮蒼蒼的老婆婆，她一手拄着拐杖，一手提着裝滿水果的沉重環保袋，步履蹣跚地準備過馬路。看著她眉頭緊鎖、走得十分吃力的樣子，我立刻上前伸出援手，小心翼翼地攙扶着她一步步安全地走過馬路。"}, {"id": "q_15", "type": "paragraph", "source": "來源：周栩深同學", "sentence": "[[red]]正當我想放棄時，我面前出現了一個長方形橙色的手機。最後在商場門外找回，我們都十分高興。這件事令我感十分快樂，也領悟到助人為快樂之本和要堅持就會成功的道理。[[/red]]", "prompt": "請修改整段文字：1. 理順「正當想放棄時……最後在商場門外找回」的敘事邏輯；2. 昇華結尾感悟，避免直接堆砌口號。", "referenceAnswers": ["就在我跑得氣喘吁吁、幾乎想要放棄的時候，目光突然被商場大門旁長椅下的一抹橙色吸引——那正是婆婆遺失的手機！當我把手機交還給她時，婆婆激動得連聲道謝。這次經歷不僅讓我收穫了助人的喜悅，更讓我深刻領悟到「堅持不懈，終能成功」以及「助人為快樂之本」的真諦。"], "answerText": "就在我跑得氣喘吁吁、幾乎想要放棄的時候，目光突然被商場大門旁長椅下的一抹橙色吸引——那正是婆婆遺失的手機！當我把手機交還給她時，婆婆激動得連聲道謝。這次經歷不僅讓我收穫了助人的喜悅，更讓我深刻領悟到「堅持不懈，終能成功」以及「助人為快樂之本」的真諦。"}, {"id": "q_16", "type": "paragraph", "source": "來源：馮若婻同學", "sentence": "[[red]]突然有一家四口經過，一個可愛的小妹妹說：「我想買方旗。」我們高興地說：「好！」這件事令我感到很開心，因為可以幫助別人籌款。[[/red]]", "prompt": "請擴寫並潤飾這段文字：描寫小妹妹捐款時的可愛神態，以及自己堅持不懈後終於獲得支持時的喜悅與感悟。", "referenceAnswers": ["正當我們略感沮喪之際，一家四口迎面走來，其中一位扎着馬尾的小妹妹睜大亮晶晶的眼睛，主動走上前說：「姐姐，我想買旗做善事！」我和媽媽聽了頓時眉開眼笑，連忙替她貼上旗紙並衷心道謝。那一刻，我深深感受到原來只要堅持不懈，便能匯聚愛心，而幫助有需要的人更是一件無比快樂的事。"], "answerText": "正當我們略感沮喪之際，一家四口迎面走來，其中一位扎着馬尾的小妹妹睜大亮晶晶的眼睛，主動走上前說：「姐姐，我想買旗做善事！」我和媽媽聽了頓時眉開眼笑，連忙替她貼上旗紙並衷心道謝。那一刻，我深深感受到原來只要堅持不懈，便能匯聚愛心，而幫助有需要的人更是一件無比快樂的事。"}, {"id": "q_17", "type": "paragraph", "source": "來源：許家振同學", "sentence": "[[red]]小明就連聲地道謝和露出笑容。最後，我明白到即使只是一些不足道的舉手之勞，也能夠為他人帶來很大的幫助和溫暖，所以我們要多幫助別人這件事為「助人為快樂之本啊！」[[/red]]", "prompt": "請修改整段文字：1. 修正末句語法混亂；2. 加入自己看到小明重展笑容後的內心感受，使結尾更真摯。", "referenceAnswers": ["接過失而復得的眼鏡，小明頓時笑逐顏開，連聲向我道謝。看著他重新投入玩耍的背影，我的心裏湧起一股暖流。這件事讓我深刻明白到，即使只是微不足道的舉手之勞，也能為他人解決燃眉之急、帶來溫暖。正如俗語所說「助人為快樂之本」，以後我定會繼續主動幫助身邊有需要的人！"], "answerText": "接過失而復得的眼鏡，小明頓時笑逐顏開，連聲向我道謝。看著他重新投入玩耍的背影，我的心裏湧起一股暖流。這件事讓我深刻明白到，即使只是微不足道的舉手之勞，也能為他人解決燃眉之急、帶來溫暖。正如俗語所說「助人為快樂之本」，以後我定會繼續主動幫助身邊有需要的人！"}, {"id": "q_18", "type": "paragraph", "source": "來源：劉貝瓦同學", "sentence": "[[red]]等了半小時，警察到了，我向他交代事情。雖然因為這樣遲到了，但我不後悔，反而很開心。從今以後我學會幫助受傷的他人，明白了助人為快樂之本。[[/red]]", "prompt": "請提升整段文字：1. 補充警察稱讚或老師理解的細節；2. 用更流暢、富有感染力的語言抒發自己助人後的自豪與感悟。", "referenceAnswers": ["半小時後，救護人員與警員終於趕到現場，我詳細地向他們交代了老婆婆摔倒的經過。雖然我因此上學遲到了，但想到能夠及時守護婆婆的安全，我一點也不後悔，內心反而充滿了自豪與喜悅。這次經歷讓我真切體會到「助人為快樂之本」的意義，從今以後，我定會繼續向有需要的人伸出援手！"], "answerText": "半小時後，救護人員與警員終於趕到現場，我詳細地向他們交代了老婆婆摔倒的經過。雖然我因此上學遲到了，但想到能夠及時守護婆婆的安全，我一點也不後悔，內心反而充滿了自豪與喜悅。這次經歷讓我真切體會到「助人為快樂之本」的意義，從今以後，我定會繼續向有需要的人伸出援手！"}, {"id": "q_19", "type": "paragraph", "source": "來源：謝嘉縈同學", "sentence": "[[red]]婆婆滿意地道謝：「謝謝你，你真是一個熱心助人的小女孩，全靠你我才可以安全地到達商場門口。」經過這件事，我明白到幫助別人並不困難，同時，我也體會到「助人為快樂之本」的道理。[[/red]]", "prompt": "請潤飾這段文字：加入婆婆說話時的慈祥神態，並將「只要願意伸出援手，就能為別人帶來溫暖」融入結尾感悟中。", "referenceAnswers": ["到達商場門口後，婆婆停下腳步，慈祥地微笑着向我道謝：「謝謝你，你真是個熱心助人的好孩子！全靠你幫忙，我才能這麼輕鬆安全地走過來。」聽着婆婆溫暖的話語，我心裏甜滋滋的。這件事讓我明白到，幫助別人其實並不困難，只要我們願意伸出援手，就能為他人帶來莫大的溫暖與感動！"], "answerText": "到達商場門口後，婆婆停下腳步，慈祥地微笑着向我道謝：「謝謝你，你真是個熱心助人的好孩子！全靠你幫忙，我才能這麼輕鬆安全地走過來。」聽着婆婆溫暖的話語，我心裏甜滋滋的。這件事讓我明白到，幫助別人其實並不困難，只要我們願意伸出援手，就能為他人帶來莫大的溫暖與感動！"}, {"id": "q_20", "type": "paragraph", "source": "來源：葉宇程同學", "sentence": "[[red]]擦完藥後，她說：「謝謝哥哥。」後便走了。那一刻，我的笑容比巧克力更甜。這次她的道謝，讓我感到樂滋滋，更重要的是學到「助人為快樂之本」的道理。[[/red]]", "prompt": "請修飾這段文字：1. 修正標點符號（「謝謝哥哥。」後不應加句號再接「後」）；2. 結合前文「小女孩在操場跌倒受傷，自己主動扶她去醫療室並講笑話逗她開心」的過程，使結尾更完整。", "referenceAnswers": ["擦好藥水後，小女孩破涕為笑，禮貌地說了聲「謝謝哥哥」便蹦蹦跳跳地離開了。看著她重展歡顏，那一刻，我心裏的喜悅簡直比吃了巧克力還要甜美！這次經歷不僅讓我收穫了真摯的感謝，更讓我深刻領悟到「助人為快樂之本」的真諦——原來寬容與關愛，能為彼此帶來最純粹的快樂。"], "answerText": "擦好藥水後，小女孩破涕為笑，禮貌地說了聲「謝謝哥哥」便蹦蹦跳跳地離開了。看著她重展歡顏，那一刻，我心裏的喜悅簡直比吃了巧克力還要甜美！這次經歷不僅讓我收穫了真摯的感謝，更讓我深刻領悟到「助人為快樂之本」的真諦——原來寬容與關愛，能為彼此帶來最純粹的快樂。"}, {"id": "q_21", "type": "paragraph", "source": "來源：劉貝瓦同學、葉宇程同學", "sentence": "[[red]]到達大棠就下起大雨，沒有帶雨傘的人十分狼狽。我們在小食部裏避雨。本來整潔寧靜的小食部就立刻變成熱鬧和吵鬧。雨停了，我們便啟程前往遊樂設施。[[/red]]", "prompt": "請重寫整段文字：1. 加入下雨時的聲音與視覺描寫；2. 運用比喻描寫同學變成「落湯雞」衝進小食部的動態；3. 突出小食部從寧靜變得喧鬧的對比。", "referenceAnswers": ["我們剛到達大棠，天空突然烏雲密布，豆大的雨點「噼里啪啦」地落了下來。沒有帶雨傘的同學個個抱頭鼠竄，像一隻隻淋濕的「落湯雞」般衝進小食部避雨。一時間，原本寧靜整潔的小食部變得人聲鼎沸，大家一邊擦拭身上的雨水，一邊討論著接下來的行程，熱鬧極了！"], "answerText": "我們剛到達大棠，天空突然烏雲密布，豆大的雨點「噼里啪啦」地落了下來。沒有帶雨傘的同學個個抱頭鼠竄，像一隻隻淋濕的「落湯雞」般衝進小食部避雨。一時間，原本寧靜整潔的小食部變得人聲鼎沸，大家一邊擦拭身上的雨水，一邊討論著接下來的行程，熱鬧極了！"}, {"id": "q_22", "type": "paragraph", "source": "來源：崔俊浩同學、余家騫同學", "sentence": "[[red]]然後，我們到了一個綠油油的草地上野餐，我們吃了巧克力、蘋果、香蕉……我們吃得很開心。我看見有人追逐，令我想起馬兒在草原上跑來跑去。草地真像綠色的地毯。[[/red]]", "prompt": "請按「先寫靜態景物（草地）→ 再寫動態人物（野餐與追逐）」的順序重組段落，並加入嗅覺或觸覺描寫：", "referenceAnswers": ["隨後，我們來到一片一望無際的草地。綠油油的草地柔軟得像一塊巨大的綠色地毯，微風吹過，空氣中瀰漫著陣陣青草的芬芳。同學們三五成群地鋪開野餐墊，迫不及待地分享美味的零食；吃飽後，大家更在草地上你追我逐，像一匹匹快活的小馬在草原上奔馳，草地上頓時充滿了歡聲笑語。"], "answerText": "隨後，我們來到一片一望無際的草地。綠油油的草地柔軟得像一塊巨大的綠色地毯，微風吹過，空氣中瀰漫著陣陣青草的芬芳。同學們三五成群地鋪開野餐墊，迫不及待地分享美味的零食；吃飽後，大家更在草地上你追我逐，像一匹匹快活的小馬在草原上奔馳，草地上頓時充滿了歡聲笑語。"}, {"id": "q_23", "type": "paragraph", "source": "來源：黎政諾同學、劉垹辰同學", "sentence": "[[red]]走近草原，美麗的草地，五彩繽紛的花兒在我們面前展現出一幅綠油油的圖畫。我看見綠意盎然的樹真的奇妙啊！這些紅葉的外形個個都不一樣，有的呈橢圓形，有的像五角星，美得讓人沉醉。[[/red]]", "prompt": "請潤飾整段文字：1. 修正色彩邏輯矛盾與口語化表達；2. 運用排比句（有的……有的……有的……）及比喻、擬人法描寫秋季植物景色。", "referenceAnswers": ["走進渡假村的小徑，眼前的景色風光如畫。兩旁鬱鬱蔥蔥的大樹枝繁葉茂，隨風搖曳，彷彿在向我們點頭微笑。最引人注目的是草地旁爭妍鬥豔的花朵和紅葉，它們形態各異，有的呈橢圓形，有的扁扁圓圓，還有的像精緻的五角星，在蔚藍的天空映襯下，就像一群穿著彩裙的小仙子在翩翩起舞，美得令人沉醉！"], "answerText": "走進渡假村的小徑，眼前的景色風光如畫。兩旁鬱鬱蔥蔥的大樹枝繁葉茂，隨風搖曳，彷彿在向我們點頭微笑。最引人注目的是草地旁爭妍鬥豔的花朵和紅葉，它們形態各異，有的呈橢圓形，有的扁扁圓圓，還有的像精緻的五角星，在蔚藍的天空映襯下，就像一群穿著彩裙的小仙子在翩翩起舞，美得令人沉醉！"}]};
+
+    // 恢復原本規定的計分及過關標準（每關累積達 400 分解鎖下一關，低至 -50 分清零）
+    const LEVEL_CONFIG = {
+      1: { name: "第一關：詞彙替換", winScore: 400, resetScore: -50, plus: 5, minus: -5, simThreshold: 66, desc: "答對 +5 分 / 答錯 -5 分｜累積 400 分過關" },
+      2: { name: "第二關：句子改寫", winScore: 400, resetScore: -50, plus: 15, minus: -10, simThreshold: 60, desc: "答對 +15 分 / 答錯 -10 分｜累積 400 分過關" },
+      3: { name: "第三關：段落提升", winScore: 400, resetScore: -50, plus: 30, minus: -15, simThreshold: 55, desc: "答對 +30 分 / 答錯 -15 分｜累積 400 分通關" }
+    };
+
+    // ==========================================
+    // 4. LocalStorage 狀態管理
+    // ==========================================
+    const STORAGE_KEY_STATE = "writing_tutor_4j_state_v5";
+    const STORAGE_KEY_BANK = "writing_tutor_4j_bank_v6";
+
+    function loadQuestionBank() {
+      const saved = localStorage.getItem(STORAGE_KEY_BANK);
+      if (saved) {
+        try { return JSON.parse(saved); } catch (e) {}
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_QUESTION_BANK));
+    }
+
+    function saveQuestionBank(bank) {
+      localStorage.setItem(STORAGE_KEY_BANK, JSON.stringify(bank));
+    }
+
+    function loadAppState() {
+      const saved = localStorage.getItem(STORAGE_KEY_STATE);
+      if (saved) {
+        try {
+          const parsed = JSON.parse(saved);
+          STUDENTS.forEach(s => {
+            if (!parsed.students[s.id]) {
+              parsed.students[s.id] = {
+                id: s.id,
+                className: "4J",
+                name: s.name,
+                nickname: s.name,
+                scores: { 1: 0, 2: 0, 3: 0 },
+                unlocked: { 1: true, 2: false, 3: false },
+                completed: { 1: false, 2: false, 3: false },
+                usedQuestions: { 1: [], 2: [], 3: [] },
+                currentStreak: 0,
+                maxStreak: 0,
+                earnedBadges: []
+              };
+            }
+          });
+          return parsed;
+        } catch (e) {}
+      }
+      const initial = { students: {}, submissions: [] };
+      STUDENTS.forEach(s => {
+        initial.students[s.id] = {
+          id: s.id,
+          className: "4J",
+          name: s.name,
+          nickname: s.name,
+          scores: { 1: 0, 2: 0, 3: 0 },
+          unlocked: { 1: true, 2: false, 3: false },
+          completed: { 1: false, 2: false, 3: false },
+          usedQuestions: { 1: [], 2: [], 3: [] },
+          currentStreak: 0,
+          maxStreak: 0,
+          earnedBadges: []
+        };
+      });
+      return initial;
+    }
+
+    function saveAppState() {
+      localStorage.setItem(STORAGE_KEY_STATE, JSON.stringify(appState));
+    }
+
+    let questionBank = loadQuestionBank();
+    let appState = loadAppState();
+    let currentUser = null;
+    let currentLevel = 1;
+    let currentQuestion = null;
+    let selectedOptionIdx = null;
+    let questionAnswered = false;
+
+    
+    // ==========================================
+    // 4B. Google 試算表雲端永久儲存引擎（跨裝置／更新網頁不遺失紀錄）
+    // ==========================================
+    const STORAGE_KEY_GAS_URL = "writing_tutor_4j_gas_url_v1";
+    // 若林老師將 Apps Script 網址直接貼在下方引號內，所有裝置開啟網頁即自動連線，無需逐部設定：
+    const EMBEDDED_GOOGLE_SHEET_WEBAPP_URL = "";
+
+    function getCloudApiUrl() {
+      return (localStorage.getItem(STORAGE_KEY_GAS_URL) || EMBEDDED_GOOGLE_SHEET_WEBAPP_URL || "").trim();
+    }
+
+    function setCloudStatusBadge(text, color = "#059669") {
+      const el = document.getElementById("cloudSyncStatusText");
+      if (el) {
+        el.textContent = text;
+        el.style.color = color;
+      }
+    }
+
+    async function syncFromCloud(silent = true) {
+      const url = getCloudApiUrl();
+      if (!url) {
+        setCloudStatusBadge("⚪ 尚未連接 Google 試算表（目前僅存於本機）", "#64748b");
+        return false;
+      }
+      try {
+        setCloudStatusBadge("🔄 正在從 Google 試算表同步最新紀錄...", "#2563eb");
+        const res = await fetch(url + (url.includes("?") ? "&" : "?") + "action=getAll&t=" + Date.now());
+        const data = await res.json();
+        if (data && data.status === "ok") {
+          if (data.students) {
+            STUDENTS.forEach(s => {
+              if (data.students[s.id]) {
+                appState.students[s.id] = { ...appState.students[s.id], ...data.students[s.id] };
+              }
+            });
+          }
+          if (Array.isArray(data.submissions)) {
+            appState.submissions = data.submissions;
+          }
+          saveAppState();
+          setCloudStatusBadge("✅ 已連接 Google 試算表（雲端即時同步中）", "#059669");
+          if (!silent) alert("✅ 已成功從 Google 試算表同步全班最新分數與紀錄！");
+          return true;
+        }
+      } catch (err) {
+        console.warn("Cloud sync read error:", err);
+        setCloudStatusBadge("⚠️ Google 試算表連線異常，已暫存本機", "#d97706");
+      }
+      return false;
+    }
+
+    async function pushStudentToCloud(studentObj, submissionObj = null) {
+      const url = getCloudApiUrl();
+      if (!url) return;
+      try {
+        setCloudStatusBadge("☁️ 正在儲存至 Google 試算表...", "#2563eb");
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "saveRecord",
+            student: studentObj,
+            submission: submissionObj
+          })
+        });
+        setCloudStatusBadge("✅ 已儲存至 Google 試算表帳戶", "#059669");
+      } catch (err) {
+        console.warn("Cloud sync write error:", err);
+        setCloudStatusBadge("⚠️ 雲端寫入失敗，已保留本機備份", "#d97706");
+      }
+    }
+
+    async function pushAllStudentsToCloud() {
+      const url = getCloudApiUrl();
+      if (!url) {
+        alert("請先貼上 Google Apps Script 網頁應用程式網址並儲存！");
+        return;
+      }
+      try {
+        setCloudStatusBadge("☁️ 正在將全班 25 位同學資料備份至試算表...", "#2563eb");
+        await fetch(url, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "bulkSync",
+            students: appState.students
+          })
+        });
+        setCloudStatusBadge("✅ 全班資料已成功寫入 Google 試算表", "#059669");
+        alert("✅ 已將全班 25 位同學的分數、徽章與進度同步寫入 Google 試算表！");
+      } catch (err) {
+        alert("同步失敗，請檢查網址及網路連線。");
+      }
+    }
+
+    function saveCloudApiUrlFromAdmin() {
+      const inp = document.getElementById("adminGasUrlInput");
+      if (!inp) return;
+      const val = inp.value.trim();
+      localStorage.setItem(STORAGE_KEY_GAS_URL, val);
+      if (val) {
+        syncFromCloud(false);
+      } else {
+        setCloudStatusBadge("⚪ 已清除試算表連結（改用本機儲存）", "#64748b");
+      }
+    }
+
+    // ==========================================
+    // 5. 智能相似度計算引擎
+    // ==========================================
+    function normalizeText(str) {
+      if (!str) return "";
+      return str
+        .replace(/[「」『』（）()【】\[\]《》〈〉，。、！？：；…—\-\s\.,!\?:;'"“”‘’]/g, "")
+        .replace(/裡/g, "裏")
+        .replace(/為甚麼/g, "為什麼")
+        .replace(/着/g, "著")
+        .trim();
+    }
+
+    const SHALLOW_WORDS = ["很開心", "好開心", "非常開心", "十分開心", "很好吃", "好好吃", "非常好吃", "十分好吃", "好難忘", "很重", "很痛", "好痛", "很怕", "好怕"];
+
+    function extractPromptAffixes(promptText) {
+      const prefixes = [];
+      const suffixes = [];
+      if (!promptText) return { prefixes, suffixes };
+      // Match patterns like 「□□地」, 「□了禮物」, （提示：伸出……）, （提示：盲目……）, （提示：環保□□□）
+      const bracketMatches = promptText.match(/[「（(]([^」)）]+)[」）)]/g) || [];
+      bracketMatches.forEach(seg => {
+        const clean = seg.replace(/^[「（(提示：:\s]+|[」）)]$/g, "").trim();
+        // Leading fixed characters before □ or …
+        const preM = clean.match(/^([^□…\.]+)[□…\.]+/);
+        if (preM && preM[1]) prefixes.push(normalizeText(preM[1]));
+        // Trailing fixed characters after □ or …
+        const sufM = clean.match(/[□…\.]+([^□…\.]+)$/);
+        if (sufM && sufM[1]) suffixes.push(normalizeText(sufM[1]));
+      });
+      return { prefixes, suffixes };
+    }
+
+    function expandVariants(normStr, prefixes, suffixes) {
+      const variants = new Set([normStr]);
+      prefixes.forEach(p => {
+        if (p && normStr.startsWith(p) && normStr.length > p.length) {
+          variants.add(normStr.slice(p.length));
+        } else if (p && !normStr.startsWith(p)) {
+          variants.add(p + normStr);
+        }
+      });
+      suffixes.forEach(s => {
+        if (s && normStr.endsWith(s) && normStr.length > s.length) {
+          variants.add(normStr.slice(0, normStr.length - s.length));
+        } else if (s && !normStr.endsWith(s)) {
+          variants.add(normStr + s);
+        }
+      });
+      return Array.from(variants);
+    }
+
+    function calcPairSimilarity(a, b) {
+      if (!a || !b) return 0;
+      if (a === b) return 1.0;
+      const m = a.length;
+      const n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          if (a[i - 1] === b[j - 1]) {
+            dp[i][j] = dp[i - 1][j - 1] + 1;
+          } else {
+            dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
+          }
+        }
+      }
+      const lcsLen = dp[m][n];
+      const lcsDice = (2 * lcsLen) / (m + n);
+
+      const setU = new Set(a.split(""));
+      const setR = new Set(b.split(""));
+      let commonChars = 0;
+      setU.forEach(ch => { if (setR.has(ch)) commonChars++; });
+      const charDice = (2 * commonChars) / (setU.size + setR.size);
+
+      return lcsDice * 0.75 + charDice * 0.25;
+    }
+
+    function computeSimilarity(userInput, referenceList, promptText = "") {
+      const normUser = normalizeText(userInput);
+      if (!normUser) return { score: 0, bestRef: referenceList[0] || "", isShallow: false };
+
+      const { prefixes, suffixes } = extractPromptAffixes(promptText);
+      const userVariants = expandVariants(normUser, prefixes, suffixes);
+
+      let maxSim = 0;
+      let bestRef = referenceList[0] || "";
+
+      for (const ref of referenceList) {
+        const normRef = normalizeText(ref);
+        if (!normRef) continue;
+        const refVariants = expandVariants(normRef, prefixes, suffixes);
+
+        for (const uVar of userVariants) {
+          for (const rVar of refVariants) {
+            const sim = calcPairSimilarity(uVar, rVar);
+            if (sim > maxSim) {
+              maxSim = sim;
+              bestRef = ref;
+            }
+          }
+        }
+      }
+
+      const isShallow = SHALLOW_WORDS.includes(normUser);
+      return { score: maxSim, bestRef, isShallow };
+    }
+
+    // ==========================================
+    // 6. 徽章檢查與彈窗通知
+    // ==========================================
+    function evaluateBadges(st, showToast = true) {
+      if (!st.earnedBadges) st.earnedBadges = [];
+      let newlyUnlocked = null;
+      BADGES.forEach(b => {
+        if (b.check(st) && !st.earnedBadges.includes(b.id)) {
+          st.earnedBadges.push(b.id);
+          newlyUnlocked = b;
+        }
+      });
+      if (newlyUnlocked && showToast) {
+        playBadgeFanfare();
+        document.getElementById("toastIcon").textContent = newlyUnlocked.icon;
+        document.getElementById("toastTitle").textContent = newlyUnlocked.name;
+        const toast = document.getElementById("badgeToast");
+        toast.classList.remove("hidden");
+        setTimeout(() => toast.classList.add("hidden"), 4000);
+      }
+    }
+
+    // ==========================================
+    // 7. 初始化與登入控制
+    // ==========================================
+    function init() {
+      const sel = document.getElementById("studentSelect");
+      const filterSub = document.getElementById("filterStudentSub");
+      STUDENTS.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = `${s.id}號 - ${s.name}`;
+        sel.appendChild(opt);
+
+        const opt2 = document.createElement("option");
+        opt2.value = s.id;
+        opt2.textContent = `${s.id}號 ${s.name}`;
+        filterSub.appendChild(opt2);
+      });
+      const gasInp = document.getElementById("adminGasUrlInput");
+      if (gasInp) gasInp.value = getCloudApiUrl();
+      if (getCloudApiUrl()) {
+        syncFromCloud(true);
+      }
+    }
+
+    function onStudentSelectChange() {
+      const sid = document.getElementById("studentSelect").value;
+      const nickInput = document.getElementById("customNicknameInput");
+      if (sid && appState.students[sid]) {
+        nickInput.value = appState.students[sid].nickname || appState.students[sid].name;
+      } else {
+        nickInput.value = "";
+      }
+    }
+
+    function showView(viewId) {
+      ["viewLogin", "viewLobby", "viewGame", "viewAdmin"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(viewId).classList.remove("hidden");
+      const topbar = document.getElementById("mainTopbar");
+      if (topbar) {
+        if (viewId === "viewGame") {
+          topbar.classList.add("hidden");
+        } else {
+          topbar.classList.remove("hidden");
+        }
+      }
+    }
+
+    async function loginAsStudent() {
+      const sid = document.getElementById("studentSelect").value;
+      const cls = document.getElementById("classSelect").value;
+      if (!sid) {
+        alert("請先選擇你的學號和姓名！");
+        return;
+      }
+      playClick();
+      if (getCloudApiUrl()) {
+        await syncFromCloud(true);
+      }
+      const st = appState.students[sid];
+      st.className = cls;
+      const customNick = document.getElementById("customNicknameInput").value.trim();
+      if (customNick) {
+        st.nickname = customNick;
+      } else if (!st.nickname) {
+        st.nickname = st.name;
+      }
+      saveAppState();
+      pushStudentToCloud(st, null);
+
+      currentUser = { role: "student", studentId: sid };
+      updateTopbar();
+      renderLobby();
+      showView("viewLobby");
+    }
+
+    function openEditNicknameModal() {
+      playClick();
+      const st = appState.students[currentUser.studentId];
+      document.getElementById("newNicknameInput").value = st.nickname || st.name;
+      document.getElementById("editNicknameModal").classList.add("open");
+    }
+
+    function saveNewNickname() {
+      const val = document.getElementById("newNicknameInput").value.trim();
+      if (!val) {
+        alert("帳號名稱不能為空！");
+        return;
+      }
+      playSuccessSfx();
+      const st = appState.students[currentUser.studentId];
+      st.nickname = val;
+      saveAppState();
+      closeModal("editNicknameModal");
+      updateTopbar();
+      renderLobby();
+    }
+
+    function openTeacherLoginModal() {
+      playClick();
+      document.getElementById("adminLoginError").classList.add("hidden");
+      document.getElementById("adminUsername").value = "";
+      document.getElementById("adminPassword").value = "";
+      document.getElementById("teacherLoginModal").classList.add("open");
+    }
+
+    function loginAsTeacher() {
+      const u = document.getElementById("adminUsername").value.trim();
+      const p = document.getElementById("adminPassword").value.trim();
+      if (u === "林老師" && p === "4j26-27") {
+        playSuccessSfx();
+        closeModal("teacherLoginModal");
+        currentUser = { role: "teacher" };
+        updateTopbar();
+        renderAdminDashboard();
+        showView("viewAdmin");
+      } else {
+        playFailSfx();
+        document.getElementById("adminLoginError").classList.remove("hidden");
+      }
+    }
+
+    function logout() {
+      playClick();
+      currentUser = null;
+      updateTopbar();
+      showView("viewLogin");
+    }
+
+    function updateTopbar() {
+      const bar = document.getElementById("topbarUserArea");
+      if (!currentUser) {
+        bar.innerHTML = `<button class="btn btn-white-outline" onclick="openTeacherLoginModal()">🔑 林老師後台</button>`;
+      } else if (currentUser.role === "student") {
+        const st = appState.students[currentUser.studentId];
+        bar.innerHTML = `
+          <span style="font-size:0.92rem; font-weight:800; background:rgba(255,255,255,0.2); padding:5px 12px; border-radius:99px;">🎒 ${st.className} (${st.id}) ${escapeHtml(st.nickname)}</span>
+          <button class="btn btn-white-outline" onclick="openTeacherLoginModal()">教師後台</button>
+        `;
+      } else {
+        bar.innerHTML = `
+          <span style="font-size:0.92rem; font-weight:800; color:#fde68a;">👩‍🏫 林老師管理員模式</span>
+          <button class="btn btn-white-outline" onclick="logout()">登出</button>
+        `;
+      }
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    // ==========================================
+    // 8. 學生大廳、關卡與 13 枚徽章展示
+    // ==========================================
+    function renderLobby() {
+      const st = appState.students[currentUser.studentId];
+      if (st.scores[1] >= 400) { st.completed[1] = true; st.unlocked[2] = true; }
+      if (st.scores[2] >= 400) { st.completed[2] = true; st.unlocked[3] = true; }
+      if (st.scores[3] >= 400) { st.completed[3] = true; }
+      evaluateBadges(st, false);
+      saveAppState();
+
+      document.getElementById("lobbyWelcome").textContent = `你好，${st.className}班 ${st.id}號「${st.nickname}」！`;
+      document.getElementById("statStreakChip").textContent = `🔥 目前連對：${st.currentStreak || 0} 題（最高連對：${st.maxStreak || 0} 題）`;
+      document.getElementById("statBadgesChip").textContent = `🏅 已解鎖徽章：${(st.earnedBadges || []).length} / 13`;
+
+      const grid = document.getElementById("levelGrid");
+      grid.innerHTML = "";
+
+      [1, 2, 3].forEach(lvl => {
+        const cfg = LEVEL_CONFIG[lvl];
+        const unlocked = st.unlocked[lvl];
+        const completed = st.completed[lvl];
+        const score = st.scores[lvl];
+        const qCount = questionBank[`level${lvl}`].length;
+
+        const card = document.createElement("div");
+        card.className = `level-card lvl-${lvl} ${unlocked ? "unlocked" : "locked"}`;
+        if (unlocked) {
+          card.onclick = () => { playClick(); startLevel(lvl); };
+        }
+
+        let badgeHtml = `<span class="level-tag tag-gray">🔒 未解鎖（需前一關達400分）</span>`;
+        if (completed) {
+          badgeHtml = `<span class="level-tag tag-green">🏆 已通關（可繼續挑戰）</span>`;
+        } else if (unlocked) {
+          badgeHtml = `<span class="level-tag tag-blue">⚔️ 冒險進行中（共 ${qCount} 題）</span>`;
+        }
+
+        card.innerHTML = `
+          <div>
+            ${badgeHtml}
+            <h3>${cfg.name}</h3>
+            <p class="level-rules">${cfg.desc}</p>
+          </div>
+          <div>
+            <div class="score-pill">${score} <span>/ 400 分</span></div>
+            <button class="btn ${unlocked ? "btn-primary" : "btn-outline"}" style="width:100%;" ${unlocked ? "" : "disabled"}>
+              ${unlocked ? (completed ? "繼續刷分" : "開始挑戰") : "尚未解鎖"}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Render 12 Regular Badges + 1 Hidden Badge
+      const bGrid = document.getElementById("badgesGrid");
+      bGrid.innerHTML = "";
+      BADGES.forEach(b => {
+        const earned = (st.earnedBadges || []).includes(b.id);
+        const div = document.createElement("div");
+        div.className = `badge-item ${b.secret ? "secret" : ""} ${earned ? "earned" : "locked"}`;
+        const displayIcon = (b.secret && !earned) ? "❓" : b.icon;
+        const displayName = (b.secret && !earned) ? "？？？隱藏徽章" : b.name;
+        const displayCond = (b.secret && !earned) ? "完成神秘終極挑戰即可解鎖" : b.cond;
+
+        div.innerHTML = `
+          <div class="badge-icon">${displayIcon}</div>
+          <div class="badge-name">${displayName}</div>
+          <div class="badge-cond">${displayCond}</div>
+          <div style="margin-top:6px; font-size:0.76rem; font-weight:800; color:${earned ? "#d97706" : "#94a3b8"};">
+            ${earned ? "✨ 已獲得" : "未解鎖"}
+          </div>
+        `;
+        bGrid.appendChild(div);
+      });
+    }
+
+    function startLevel(lvl) {
+      currentLevel = lvl;
+      document.getElementById("gameLevelTitle").textContent = LEVEL_CONFIG[lvl].name;
+      updateHud();
+      loadNextQuestion();
+      showView("viewGame");
+    }
+
+    function returnToLobby() {
+      renderLobby();
+      showView("viewLobby");
+    }
+
+    function updateHud() {
+      const st = appState.students[currentUser.studentId];
+      const score = st.scores[currentLevel];
+      const scoreEl = document.getElementById("hudScore");
+      scoreEl.textContent = score;
+      scoreEl.className = `hud-score ${score < 0 ? "negative" : ""}`;
+
+      document.getElementById("hudStreakTag").textContent = `🔥 連對 ${st.currentStreak || 0}`;
+      const pct = Math.max(0, Math.min(100, (score / 400) * 100));
+      document.getElementById("hudProgressBar").style.width = `${pct}%`;
+      document.getElementById("hudProgressText").textContent = `${score} / 400 分`;
+    }
+
+    function formatSentenceHtml(raw) {
+      return raw.replace(/\[\[red\]\](.*?)\[\[\/red\]\]/g, `<span class="red-target">$1</span>`);
+    }
+
+    function loadNextQuestion() {
+      const st = appState.students[currentUser.studentId];
+      const pool = questionBank[`level${currentLevel}`];
+      let used = st.usedQuestions[currentLevel] || [];
+
+      if (used.length >= pool.length) {
+        used = [];
+        st.usedQuestions[currentLevel] = [];
+      }
+
+      const availableIndices = pool.map((_, idx) => idx).filter(idx => !used.includes(idx));
+      const pickedIdx = availableIndices[Math.floor(Math.random() * availableIndices.length)];
+      st.usedQuestions[currentLevel].push(pickedIdx);
+      saveAppState();
+
+      currentQuestion = { ...pool[pickedIdx], bankIndex: pickedIdx };
+      selectedOptionIdx = null;
+      questionAnswered = false;
+
+      const srcBadge = document.getElementById("qSourceBadge");
+      srcBadge.textContent = `【${currentQuestion.source}】`;
+      if (currentQuestion.source.includes("課文")) {
+        srcBadge.classList.add("textbook");
+      } else {
+        srcBadge.classList.remove("textbook");
+      }
+
+      const typeLabelMap = { mc: "選擇題", fill: "填空題（開放作答）", paragraph: "段落改寫題" };
+      document.getElementById("qTypePill").textContent = typeLabelMap[currentQuestion.type] || "題目";
+      document.getElementById("qNumberTag").textContent = `題庫編號 #${pickedIdx + 1}`;
+      document.getElementById("qSentenceBox").innerHTML = `原句：「${formatSentenceHtml(currentQuestion.sentence)}」`;
+      document.getElementById("qPromptText").textContent = `問題：${currentQuestion.prompt}`;
+
+      const mcArea = document.getElementById("mcArea");
+      const openArea = document.getElementById("openArea");
+      const feedbackBox = document.getElementById("feedbackBox");
+      feedbackBox.classList.add("hidden");
+      document.getElementById("btnSubmitAnswer").classList.remove("hidden");
+      document.getElementById("btnNextQuestion").classList.add("hidden");
+
+      if (currentQuestion.type === "mc") {
+        mcArea.classList.remove("hidden");
+        openArea.classList.add("hidden");
+        mcArea.innerHTML = "";
+        currentQuestion.options.forEach((optText, idx) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = optText;
+          btn.onclick = () => selectOption(idx, btn);
+          mcArea.appendChild(btn);
+        });
+      } else {
+        mcArea.classList.add("hidden");
+        openArea.classList.remove("hidden");
+        const thr = LEVEL_CONFIG[currentLevel].simThreshold;
+        const hintEl = document.getElementById("similarityHintText");
+        if (hintEl) {
+          hintEl.innerHTML = currentLevel === 1
+            ? `📏 評分標準：輸入內容須與參考答案達 <strong>${thr}% 或以上相似度</strong> 方可通過（包含或省略提示詞首尾字如「地」、「伸出」等均會自動識別，不接受「很開心」等淺白詞語）。`
+            : `📏 評分標準：輸入內容須與參考答案達 <strong>${thr}% 或以上相似度</strong> 方可通過並加分，否則扣分。`;
+        }
+        const ta = document.getElementById("openAnswerInput");
+        ta.value = "";
+        ta.disabled = false;
+        ta.rows = currentQuestion.type === "paragraph" ? 5 : 2;
+        ta.focus();
+      }
+    }
+
+    function selectOption(idx, btnEl) {
+      if (questionAnswered) return;
+      playClick();
+      selectedOptionIdx = idx;
+      document.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+      btnEl.classList.add("selected");
+    }
+
+    function submitAnswer() {
+      if (questionAnswered) return;
+      const cfg = LEVEL_CONFIG[currentLevel];
+      const st = appState.students[currentUser.studentId];
+
+      let isPassed = false;
+      let userAnswerText = "";
+      let simPercent = null;
+      let feedbackDetail = "";
+
+      if (currentQuestion.type === "mc") {
+        if (selectedOptionIdx === null) {
+          alert("請先點選一個選項！");
+          return;
+        }
+        userAnswerText = currentQuestion.options[selectedOptionIdx];
+        isPassed = selectedOptionIdx === currentQuestion.answerIndex;
+
+        const optBtns = document.querySelectorAll(".option-btn");
+        optBtns.forEach((b, i) => {
+          b.disabled = true;
+          if (i === currentQuestion.answerIndex) b.classList.add("correct");
+          else if (i === selectedOptionIdx && !isPassed) b.classList.add("wrong");
+        });
+      } else {
+        const inputVal = document.getElementById("openAnswerInput").value.trim();
+        if (!inputVal) {
+          alert("請先輸入你的作答內容！");
+          return;
+        }
+        userAnswerText = inputVal;
+        document.getElementById("openAnswerInput").disabled = true;
+
+        const threshold = cfg.simThreshold || 66;
+        const simResult = computeSimilarity(inputVal, currentQuestion.referenceAnswers, currentQuestion.prompt);
+        simPercent = Math.round(simResult.score * 100);
+
+        if (currentLevel === 1 && simResult.isShallow) {
+          isPassed = false;
+          feedbackDetail = `系統偵測到「${inputVal}」屬於淺白口語詞彙，本關要求使用高階書面語詞彙。`;
+        } else if (simPercent >= threshold) {
+          isPassed = true;
+          feedbackDetail = `與參考答案相似度達 <strong>${simPercent}%</strong>（已達本關 ${threshold}% 通過門檻）！`;
+        } else {
+          isPassed = false;
+          feedbackDetail = `與參考答案相似度僅為 <strong>${simPercent}%</strong>（未達本關 ${threshold}% 通過門檻，請參考下方範文並留意關鍵詞彙及句式）。`;
+        }
+      }
+
+      questionAnswered = true;
+      if (isPassed) {
+        playSuccessSfx();
+        st.currentStreak = (st.currentStreak || 0) + 1;
+        if (st.currentStreak > (st.maxStreak || 0)) {
+          st.maxStreak = st.currentStreak;
+        }
+      } else {
+        playFailSfx();
+        st.currentStreak = 0;
+      }
+
+      const delta = isPassed ? cfg.plus : cfg.minus;
+      let newScore = st.scores[currentLevel] + delta;
+      let resetTriggered = false;
+
+      if (newScore <= cfg.resetScore) {
+        newScore = 0;
+        resetTriggered = true;
+      }
+      st.scores[currentLevel] = newScore;
+
+      let unlockedNext = false;
+      if (newScore >= cfg.winScore && !st.completed[currentLevel]) {
+        st.completed[currentLevel] = true;
+        if (currentLevel < 3) {
+          st.unlocked[currentLevel + 1] = true;
+          unlockedNext = true;
+        }
+      }
+
+      evaluateBadges(st, true);
+
+      appState.submissions.unshift({
+        id: "sub_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        timestamp: new Date().toLocaleString("zh-HK"),
+        studentId: st.id,
+        studentName: st.name,
+        studentNickname: st.nickname,
+        level: currentLevel,
+        qIndex: currentQuestion.bankIndex + 1,
+        qType: currentQuestion.type,
+        source: currentQuestion.source,
+        sentence: currentQuestion.sentence,
+        prompt: currentQuestion.prompt,
+        referenceText: currentQuestion.answerText,
+        userAnswer: userAnswerText,
+        similarity: simPercent,
+        passed: isPassed,
+        delta: delta
+      });
+
+      saveAppState();
+      pushStudentToCloud(st, appState.submissions[0]);
+      updateHud();
+
+      const fb = document.getElementById("feedbackBox");
+      fb.className = `feedback-box ${isPassed ? "pass" : "fail"}`;
+      fb.classList.remove("hidden");
+
+      let extraAlert = "";
+      if (resetTriggered) {
+        extraAlert = `<div style="margin-top:8px; font-weight:900; color:#991b1b;">⚠️ 積分已跌至 -50 分，本關積分已清零重置，請重新累積！</div>`;
+      } else if (unlockedNext) {
+        extraAlert = `<div style="margin-top:8px; font-weight:900; color:#059669;">🎉 恭喜達標 400 分！已成功解鎖「${LEVEL_CONFIG[currentLevel + 1].name}」！</div>`;
+      } else if (newScore >= cfg.winScore && currentLevel === 3) {
+        extraAlert = `<div style="margin-top:8px; font-weight:900; color:#059669;">🏆 太厲害了！你已完成全部三關寫作挑戰並解鎖隱藏徽章！</div>`;
+      }
+
+      fb.innerHTML = `
+        <div class="feedback-title">${isPassed ? `✅ 回答正確！獲得 +${cfg.plus} 分（連對 ${st.currentStreak} 題）` : `❌ 未通過！扣除 ${Math.abs(cfg.minus)} 分`}</div>
+        <div>${feedbackDetail}</div>
+        <div class="feedback-ref"><strong>參考答案：</strong>${currentQuestion.answerText}</div>
+        ${extraAlert}
+      `;
+
+      document.getElementById("btnSubmitAnswer").classList.add("hidden");
+      document.getElementById("btnNextQuestion").classList.remove("hidden");
+    }
+
+    function nextQuestion() {
+      loadNextQuestion();
+    }
+
+    function openMyRecordsModal() {
+      playClick();
+      const st = appState.students[currentUser.studentId];
+      const mine = appState.submissions.filter(s => s.studentId === st.id);
+      const container = document.getElementById("myRecordsContent");
+      if (mine.length === 0) {
+        container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:24px;">暫時未有答題紀錄，快開始第一關挑戰吧！</p>`;
+      } else {
+        container.innerHTML = mine.map(s => `
+          <div style="border:1.5px solid #e2e8f0; border-radius:12px; padding:12px; margin-bottom:10px; background:#f8fafc;">
+            <div style="display:flex; justify-content:space-between; font-size:0.85rem; color:var(--text-muted); margin-bottom:4px;">
+              <span>第${s.level}關 #${s.qIndex}（${s.source}）</span>
+              <span>${s.passed ? `<strong style="color:var(--success-dark)">+${s.delta}分</strong>` : `<strong style="color:var(--danger)">${s.delta}分</strong>`} ｜ ${s.timestamp}</span>
+            </div>
+            <div style="font-size:0.95rem; margin-bottom:4px;"><strong>你的答案：</strong>${escapeHtml(s.userAnswer)} ${s.similarity !== null ? `(相似度 ${s.similarity}%)` : ""}</div>
+            <div style="font-size:0.9rem; color:var(--success-dark);"><strong>參考答案：</strong>${escapeHtml(s.referenceText)}</div>
+          </div>
+        `).join("");
+      }
+      document.getElementById("myRecordsModal").classList.add("open");
+    }
+
+    // ==========================================
+    // 9. 林老師後台管理系統（完整查看／修改分數、答案、題目與參考答案）
+    // ==========================================
+    function switchAdminTab(tab) {
+      playClick();
+      ["Students", "Submissions", "Bank"].forEach(t => {
+        document.getElementById(`adminTab${t}`).classList.add("hidden");
+        document.getElementById(`tabBtn${t}`).classList.remove("active");
+      });
+      const cap = tab.charAt(0).toUpperCase() + tab.slice(1);
+      document.getElementById(`adminTab${cap}`).classList.remove("hidden");
+      document.getElementById(`tabBtn${cap}`).classList.add("active");
+
+      if (tab === "students") renderStudentsScoreTable();
+      if (tab === "submissions") renderSubmissionsTable();
+      if (tab === "bank") renderBankTable();
+    }
+
+    function renderAdminDashboard() {
+      renderStudentsScoreTable();
+      renderSubmissionsTable();
+      renderBankTable();
+    }
+
+    function renderStudentsScoreTable() {
+      const tbody = document.querySelector("#studentsScoreTable tbody");
+      tbody.innerHTML = "";
+      STUDENTS.forEach(s => {
+        const st = appState.students[s.id];
+        evaluateBadges(st, false);
+        const nickDisplay = (st.nickname && st.nickname !== st.name) ? ` <span style="color:#7c3aed; font-size:0.84rem;">(${escapeHtml(st.nickname)})</span>` : "";
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${st.id}</strong></td>
+          <td><strong>${st.name}</strong>${nickDisplay}</td>
+          <td>${st.scores[1]} 分</td>
+          <td>${st.scores[2]} 分</td>
+          <td>${st.scores[3]} 分</td>
+          <td>${st.maxStreak || 0} 題</td>
+          <td>${(st.earnedBadges || []).length} / 13 枚</td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openEditScoreModal('${st.id}')">✏️ 修改分數</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditScoreModal(sid) {
+      playClick();
+      const st = appState.students[sid];
+      document.getElementById("editScoreStudentId").value = sid;
+      document.getElementById("editScoreTitle").textContent = `修改分數：${st.id}號 ${st.name}`;
+      document.getElementById("editScoreL1").value = st.scores[1];
+      document.getElementById("editScoreL2").value = st.scores[2];
+      document.getElementById("editScoreL3").value = st.scores[3];
+      document.getElementById("editScoreModal").classList.add("open");
+    }
+
+    function saveStudentScores() {
+      const sid = document.getElementById("editScoreStudentId").value;
+      const st = appState.students[sid];
+      st.scores[1] = parseInt(document.getElementById("editScoreL1").value, 10) || 0;
+      st.scores[2] = parseInt(document.getElementById("editScoreL2").value, 10) || 0;
+      st.scores[3] = parseInt(document.getElementById("editScoreL3").value, 10) || 0;
+
+      st.unlocked[1] = true;
+      st.completed[1] = st.scores[1] >= 400;
+      st.unlocked[2] = st.scores[1] >= 400;
+      st.completed[2] = st.scores[2] >= 400;
+      st.unlocked[3] = st.scores[2] >= 400;
+      st.completed[3] = st.scores[3] >= 400;
+
+      evaluateBadges(st, false);
+      saveAppState();
+      pushStudentToCloud(st, null);
+      playSuccessSfx();
+      closeModal("editScoreModal");
+      renderStudentsScoreTable();
+    }
+
+    function renderSubmissionsTable() {
+      const fStudent = document.getElementById("filterStudentSub").value;
+      const fLevel = document.getElementById("filterLevelSub").value;
+      const fType = document.getElementById("filterTypeSub").value;
+
+      const filtered = appState.submissions.filter(sub => {
+        if (fStudent !== "ALL" && sub.studentId !== fStudent) return false;
+        if (fLevel !== "ALL" && String(sub.level) !== fLevel) return false;
+        if (fType === "open" && sub.qType === "mc") return false;
+        if (fType === "mc" && sub.qType !== "mc") return false;
+        return true;
+      });
+
+      const tbody = document.querySelector("#submissionsTable tbody");
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:24px;">目前沒有符合條件的同學作答紀錄。</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      filtered.forEach(sub => {
+        const tr = document.createElement("tr");
+        const simBadge = sub.similarity !== null ? `<div>相似度：<strong>${sub.similarity}%</strong></div>` : "";
+        tr.innerHTML = `
+          <td><strong>${sub.studentId}號 ${sub.studentName}</strong><br><small style="color:var(--text-muted);">${sub.timestamp}</small></td>
+          <td>第${sub.level}關<br>題號 #${sub.qIndex}</td>
+          <td>
+            <div style="font-size:0.8rem; color:#92400e; font-weight:700;">【${escapeHtml(sub.source)}】</div>
+            <div style="font-size:0.86rem;">${escapeHtml(sub.prompt)}</div>
+          </td>
+          <td>
+            <div style="margin-bottom:4px;"><strong>學生：</strong>${escapeHtml(sub.userAnswer)}</div>
+            <div style="font-size:0.84rem; color:var(--success-dark);"><strong>參考：</strong>${escapeHtml(sub.referenceText)}</div>
+          </td>
+          <td>
+            ${sub.passed ? `<span class="badge-pass">通過</span>` : `<span class="badge-fail">未通過</span>`}
+            ${simBadge}
+          </td>
+          <td><strong style="color:${sub.delta >= 0 ? "var(--success-dark)" : "var(--danger)"}">${sub.delta >= 0 ? "+" + sub.delta : sub.delta} 分</strong></td>
+          <td>
+            <button class="btn btn-primary btn-sm" onclick="openEditSubModal('${sub.id}')">✏️ 修改答案/分數</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditSubModal(subId) {
+      playClick();
+      const sub = appState.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      document.getElementById("editSubId").value = subId;
+      document.getElementById("editSubQuestionInfo").innerHTML = `
+        <strong>同學：</strong>${sub.studentId}號 ${sub.studentName} ｜ <strong>第${sub.level}關 #${sub.qIndex}</strong>（${escapeHtml(sub.source)}）<br>
+        <strong>參考答案：</strong>${escapeHtml(sub.referenceText)}
+      `;
+      document.getElementById("editSubAnswerText").value = sub.userAnswer;
+      document.getElementById("editSubPassed").value = String(sub.passed);
+      document.getElementById("editSubModal").classList.add("open");
+    }
+
+    function saveSubmissionEdit() {
+      const subId = document.getElementById("editSubId").value;
+      const sub = appState.submissions.find(s => s.id === subId);
+      if (!sub) return;
+
+      const newAnsText = document.getElementById("editSubAnswerText").value.trim();
+      const newPassed = document.getElementById("editSubPassed").value === "true";
+      const cfg = LEVEL_CONFIG[sub.level];
+      const newDelta = newPassed ? cfg.plus : cfg.minus;
+      const oldDelta = sub.delta;
+
+      const st = appState.students[sub.studentId];
+      if (st) {
+        st.scores[sub.level] = (st.scores[sub.level] || 0) - oldDelta + newDelta;
+        if (st.scores[1] >= 400) { st.completed[1] = true; st.unlocked[2] = true; }
+        if (st.scores[2] >= 400) { st.completed[2] = true; st.unlocked[3] = true; }
+        if (st.scores[3] >= 400) { st.completed[3] = true; }
+        evaluateBadges(st, false);
+      }
+
+      sub.userAnswer = newAnsText;
+      sub.passed = newPassed;
+      sub.delta = newDelta;
+      if (sub.qType !== "mc") {
+        const refs = sub.referenceText.split("/").map(x => x.trim()).filter(Boolean);
+        sub.similarity = Math.round(computeSimilarity(newAnsText, refs, sub.prompt || "").score * 100);
+      }
+
+      saveAppState();
+      if (st) pushStudentToCloud(st, sub);
+      playSuccessSfx();
+      closeModal("editSubModal");
+      renderSubmissionsTable();
+      renderStudentsScoreTable();
+    }
+
+    function renderBankTable() {
+      const lvl = document.getElementById("bankLevelFilter").value;
+      const kw = document.getElementById("bankSearchInput").value.trim().toLowerCase();
+      const list = questionBank[`level${lvl}`];
+      const tbody = document.querySelector("#bankTable tbody");
+      tbody.innerHTML = "";
+
+      list.forEach((q, idx) => {
+        const hay = `${q.source} ${q.sentence} ${q.prompt} ${q.answerText}`.toLowerCase();
+        if (kw && !hay.includes(kw)) return;
+
+        const tr = document.createElement("tr");
+        const typeText = q.type === "mc" ? "選擇題" : (q.type === "fill" ? "填空題" : "段落改寫");
+        tr.innerHTML = `
+          <td><strong>#${idx + 1}</strong></td>
+          <td>${typeText}</td>
+          <td><span style="background:#fef3c7; color:#92400e; padding:3px 7px; border-radius:6px; font-weight:800; font-size:0.84rem;">【${escapeHtml(q.source)}】</span></td>
+          <td>
+            <div>原句：「${formatSentenceHtml(q.sentence)}」</div>
+            <div style="font-size:0.85rem; color:var(--text-muted); margin-top:3px;">問題：${escapeHtml(q.prompt)}</div>
+          </td>
+          <td style="color:var(--success-dark); font-weight:700;">${escapeHtml(q.answerText)}</td>
+          <td><button class="btn btn-primary btn-sm" onclick="openEditBankModal(${lvl}, ${idx})">✏️ 修改題目</button></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function openEditBankModal(lvl, idx) {
+      playClick();
+      const q = questionBank[`level${lvl}`][idx];
+      document.getElementById("editBankLevel").value = lvl;
+      document.getElementById("editBankIdx").value = idx;
+      document.getElementById("editBankSource").value = q.source;
+      document.getElementById("editBankSentence").value = q.sentence;
+      document.getElementById("editBankPrompt").value = q.prompt;
+
+      if (q.type === "mc") {
+        document.getElementById("editBankMcFields").classList.remove("hidden");
+        document.getElementById("editBankOpenFields").classList.add("hidden");
+        document.getElementById("editBankOptions").value = (q.options || []).join("\n");
+        document.getElementById("editBankAnsIndex").value = q.answerIndex || 0;
+      } else {
+        document.getElementById("editBankMcFields").classList.add("hidden");
+        document.getElementById("editBankOpenFields").classList.remove("hidden");
+        document.getElementById("editBankRef").value = q.answerText;
+      }
+      document.getElementById("editBankModal").classList.add("open");
+    }
+
+    function saveBankEdit() {
+      const lvl = document.getElementById("editBankLevel").value;
+      const idx = parseInt(document.getElementById("editBankIdx").value, 10);
+      const q = questionBank[`level${lvl}`][idx];
+
+      q.source = document.getElementById("editBankSource").value.trim();
+      q.sentence = document.getElementById("editBankSentence").value.trim();
+      q.prompt = document.getElementById("editBankPrompt").value.trim();
+
+      if (q.type === "mc") {
+        const opts = document.getElementById("editBankOptions").value.split("\n").map(x => x.trim()).filter(Boolean);
+        const ansIdx = Math.max(0, Math.min(opts.length - 1, parseInt(document.getElementById("editBankAnsIndex").value, 10) || 0));
+        q.options = opts;
+        q.answerIndex = ansIdx;
+        q.answerText = opts[ansIdx] || "";
+      } else {
+        const newAns = document.getElementById("editBankRef").value.trim();
+        q.answerText = newAns;
+        q.referenceAnswers = newAns.split("/").map(x => x.trim()).filter(Boolean);
+      }
+
+      saveQuestionBank(questionBank);
+      playSuccessSfx();
+      closeModal("editBankModal");
+      renderBankTable();
+    }
+
+    function exportAllDataCSV() {
+      let csv = "\uFEFF學號,姓名,冒險暱稱,第一關積分,第二關積分,第三關積分,最高連對,已獲徽章數\n";
+      STUDENTS.forEach(s => {
+        const st = appState.students[s.id];
+        csv += `${st.id},${st.name},${st.nickname || st.name},${st.scores[1]},${st.scores[2]},${st.scores[3]},${st.maxStreak || 0},${(st.earnedBadges || []).length}\n`;
+      });
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "4J班_寫作升級小老師_成績與徽章總表.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return "";
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    init();
+  </script>
+</body>
+</html>
