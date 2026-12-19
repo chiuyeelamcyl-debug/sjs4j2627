@@ -2427,8 +2427,7 @@
 
     // 【新增函式】上傳題庫至雲端
     async function pushQuestionBankToCloud() {
-      const url = getCloudApiUrl();
-      if (!url) return;
+      const url = "https://script.google.com/macros/s/AKfycbwIgyOCjpbgPntmvG06jqLQ6AeD46x5cl5Dvd71kIEAaWErmDVCDLAbw8imJXkRdR9Y/exec";
       try {
         setCloudStatusBadge("☁️ 正在同步最新題庫與答案至試算表...", "#2563eb");
         await fetch(url, {
@@ -2443,6 +2442,7 @@
         setCloudStatusBadge("✅ 最新題庫已同步至雲端，全班裝置重整即生效", "#059669");
       } catch (err) {
         console.warn("Cloud bank sync error:", err);
+        setCloudStatusBadge("⚠️ 題庫同步失敗：" + err.message, "#dc2626");
       }
     }
 
