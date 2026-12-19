@@ -983,100 +983,6 @@
     </div>
   </div>
 
-      // 取得已排序的學生清單（自動隱藏 00 號測試帳戶）
-    function getRankedStudents() {
-      const allStudents = (typeof appState !== "undefined" && appState.students)
-        ? Object.values(appState.students)
-        : [];
-      return allStudents
-        .filter(s => s && String(s.id).padStart(2, "0") !== "00")
-        .map(s => {
-          const s1 = (s.scores && Number(s.scores[1])) || 0;
-          const s2 = (s.scores && Number(s.scores[2])) || 0;
-          const s3 = (s.scores && Number(s.scores[3])) || 0;
-          return {
-            id: String(s.id).padStart(2, "0"),
-            displayName: (s.nickname && s.nickname.trim()) ? s.nickname.trim() : s.name,
-            total: s1 + s2 + s3,
-            maxStreak: s.maxStreak || 0
-          };
-        })
-        .sort((a, b) => b.total - a.total || b.maxStreak - a.maxStreak);
-    }
-
-    // 自動在第一頁渲染前 10 名
-    function renderTop10Leaderboard() {
-      const container = document.getElementById("top10List");
-      if (!container) return;
-
-      const top10 = getRankedStudents().slice(0, 10);
-      if (top10.length === 0) {
-        container.innerHTML = `<p style="text-align:center; color:#94a3b8; font-size:13px;">載入排名中...</p>`;
-        return;
-      }
-
-      let html = `<table style="width:100%; border-collapse:collapse; font-size:14px;">
-        <thead>
-          <tr style="background:#f1f5f9; color:#334155;">
-            <th style="padding:6px; text-align:center; width:45px;">名次</th>
-            <th style="padding:6px; text-align:left;">冒險家暱稱</th>
-            <th style="padding:6px; text-align:right; width:70px;">總分</th>
-          </tr>
-        </thead>
-        <tbody>`;
-
-      top10.forEach((st, idx) => {
-        const rank = idx + 1;
-        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
-        const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
-        html += `<tr style="background:${bg}; border-bottom:1px solid #e2e8f0;">
-          <td style="padding:7px 6px; text-align:center;">${medal}</td>
-          <td style="padding:7px 6px;">${st.displayName}</td>
-          <td style="padding:7px 6px; text-align:right; color:#2563eb; font-weight:bold;">${st.total} 分</td>
-        </tr>`;
-      });
-
-      html += `</tbody></table>`;
-      container.innerHTML = html;
-    }
-
-    // 點擊按鈕後才顯示「我的名次」
-    function showMyRank() {
-      const box = document.getElementById("myRankResult");
-      if (!box) return;
-      box.style.display = "block";
-
-      // 確認學生是否已登入
-      if (typeof currentStudent === "undefined" || !currentStudent) {
-        box.innerHTML = "請先登入學生帳戶，才能查看自己的名次喔！";
-        return;
-      }
-
-      const myId = String(currentStudent.id).padStart(2, "0");
-      if (myId === "00") {
-        box.innerHTML = "測試帳戶（00 號）不列入正式排名。";
-        return;
-      }
-
-      const ranked = getRankedStudents();
-      const myIndex = ranked.findIndex(s => s.id === myId);
-      if (myIndex === -1) {
-        box.innerHTML = "暫時找不到你的排名資料。";
-        return;
-      }
-
-      const myData = ranked[myIndex];
-      const myRank = myIndex + 1;
-      const tip = myRank <= 10
-        ? "🎉 恭喜你進入前 10 名龍虎榜！"
-        : `距離第 10 名還差 ${ranked[9].total - myData.total} 分，繼續加油！`;
-
-      box.innerHTML = `你的目前名次：第 <span style="color:#d97706; font-size:18px;">${myRank}</span> 名（總分 ${myData.total} 分）<br><span style="font-size:12px; color:#475569; font-weight:normal;">${tip}</span>`;
-    }
-
-    // 網頁載入完成時自動顯示一次前 10 名
-    window.addEventListener("DOMContentLoaded", renderTop10Leaderboard);
-
     // ==========================================
     // 0. Web Audio API 活潑冒險音效與輕快背景音樂引擎
     // ==========================================
@@ -2621,6 +2527,99 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
     }
+     // 取得已排序的學生清單（自動隱藏 00 號測試帳戶）
+    function getRankedStudents() {
+      const allStudents = (typeof appState !== "undefined" && appState.students)
+        ? Object.values(appState.students)
+        : [];
+      return allStudents
+        .filter(s => s && String(s.id).padStart(2, "0") !== "00")
+        .map(s => {
+          const s1 = (s.scores && Number(s.scores[1])) || 0;
+          const s2 = (s.scores && Number(s.scores[2])) || 0;
+          const s3 = (s.scores && Number(s.scores[3])) || 0;
+          return {
+            id: String(s.id).padStart(2, "0"),
+            displayName: (s.nickname && s.nickname.trim()) ? s.nickname.trim() : s.name,
+            total: s1 + s2 + s3,
+            maxStreak: s.maxStreak || 0
+          };
+        })
+        .sort((a, b) => b.total - a.total || b.maxStreak - a.maxStreak);
+    }
+
+    // 自動在第一頁渲染前 10 名
+    function renderTop10Leaderboard() {
+      const container = document.getElementById("top10List");
+      if (!container) return;
+
+      const top10 = getRankedStudents().slice(0, 10);
+      if (top10.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#94a3b8; font-size:13px;">載入排名中...</p>`;
+        return;
+      }
+
+      let html = `<table style="width:100%; border-collapse:collapse; font-size:14px;">
+        <thead>
+          <tr style="background:#f1f5f9; color:#334155;">
+            <th style="padding:6px; text-align:center; width:45px;">名次</th>
+            <th style="padding:6px; text-align:left;">冒險家暱稱</th>
+            <th style="padding:6px; text-align:right; width:70px;">總分</th>
+          </tr>
+        </thead>
+        <tbody>`;
+
+      top10.forEach((st, idx) => {
+        const rank = idx + 1;
+        const medal = rank === 1 ? "🥇" : rank === 2 ? "🥈" : rank === 3 ? "🥉" : rank;
+        const bg = idx % 2 === 0 ? "#ffffff" : "#f8fafc";
+        html += `<tr style="background:${bg}; border-bottom:1px solid #e2e8f0;">
+          <td style="padding:7px 6px; text-align:center;">${medal}</td>
+          <td style="padding:7px 6px;">${st.displayName}</td>
+          <td style="padding:7px 6px; text-align:right; color:#2563eb; font-weight:bold;">${st.total} 分</td>
+        </tr>`;
+      });
+
+      html += `</tbody></table>`;
+      container.innerHTML = html;
+    }
+
+    // 點擊按鈕後才顯示「我的名次」
+    function showMyRank() {
+      const box = document.getElementById("myRankResult");
+      if (!box) return;
+      box.style.display = "block";
+
+      // 確認學生是否已登入
+      if (typeof currentStudent === "undefined" || !currentStudent) {
+        box.innerHTML = "請先登入學生帳戶，才能查看自己的名次喔！";
+        return;
+      }
+
+      const myId = String(currentStudent.id).padStart(2, "0");
+      if (myId === "00") {
+        box.innerHTML = "測試帳戶（00 號）不列入正式排名。";
+        return;
+      }
+
+      const ranked = getRankedStudents();
+      const myIndex = ranked.findIndex(s => s.id === myId);
+      if (myIndex === -1) {
+        box.innerHTML = "暫時找不到你的排名資料。";
+        return;
+      }
+
+      const myData = ranked[myIndex];
+      const myRank = myIndex + 1;
+      const tip = myRank <= 10
+        ? "🎉 恭喜你進入前 10 名龍虎榜！"
+        : `距離第 10 名還差 ${ranked[9].total - myData.total} 分，繼續加油！`;
+
+      box.innerHTML = `你的目前名次：第 <span style="color:#d97706; font-size:18px;">${myRank}</span> 名（總分 ${myData.total} 分）<br><span style="font-size:12px; color:#475569; font-weight:normal;">${tip}</span>`;
+    }
+
+    // 網頁載入完成時自動顯示一次前 10 名
+    window.addEventListener("DOMContentLoaded", renderTop10Leaderboard);
 
     init();
   </script>
